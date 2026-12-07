@@ -1,10 +1,12 @@
 # Mohamed Morshed — profile site
 
-A one-page personal profile site (English / Arabic, with full RTL) built with plain HTML, CSS and JavaScript. There is no build step.
+A one-page personal profile site for Mohamed Morshed, Founder & CEO of EcoTech. It is in English and Arabic (with full RTL) and built with plain HTML, CSS and JavaScript. There is no build step.
+
+All content comes from his LinkedIn profile: headline, About summary, experience, education, certifications and top skills.
 
 ## Sections
 
-Hero · About · Services · Experience (with certifications and skills) · Contact
+Hero (with key numbers) · About · Services (plus SAP, Microsoft Dynamics, Odoo and EcoPro) · Experience (with education, certifications and skills) · Contact
 
 ## Files
 
@@ -13,20 +15,15 @@ Hero · About · Services · Experience (with certifications and skills) · Cont
 | `index.html` | Page markup, with the English copy |
 | `css/styles.css` | All styles |
 | `js/main.js` | Language switching, scroll reveals, active nav link |
-| `js/i18n.js` | Arabic translations |
+| `js/i18n.js` | Arabic translations (one key per `data-i18n*` attribute in the page) |
+| `assets/photo.webp` | His profile photo, cropped round |
 | `assets/favicon.svg` | Site icon |
 
-## Still to add from his LinkedIn profile
+## Before launch
 
-Every element with the `ph` class is a placeholder, shown as a dashed yellow box:
-
-- Job title, photo (`assets/photo.jpg`, then replace the `.portrait` placeholder), short bio
-- Location, years of experience, languages
-- Experience entries (role, company, dates, one line each)
-- Certifications and skills
-- Email and WhatsApp links in the contact section
-
-When everything is filled in, remove the `.draft-bar` element and the `noindex` meta tag in `index.html`.
+- Replace `assets/photo.webp` with a higher-resolution photo. The current one is cropped from a LinkedIn screenshot.
+- Optional: add email or WhatsApp buttons next to the LinkedIn button in the contact section.
+- Remove the `noindex` meta tag in `index.html` so search engines can list the site.
 
 ## Preview locally
 

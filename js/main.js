@@ -24,6 +24,7 @@
     $$("[data-i18n]").forEach((el) => { const v = dict[el.dataset.i18n]; if (v != null) el.textContent = v; });
     $$("[data-i18n-html]").forEach((el) => { const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
     $$("[data-i18n-aria]").forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v != null) el.setAttribute("aria-label", v); });
+    $$("[data-i18n-alt]").forEach((el) => { const v = dict[el.dataset.i18nAlt]; if (v != null) el.setAttribute("alt", v); });
     $$("[data-i18n-content]").forEach((el) => { const v = dict[el.dataset.i18nContent]; if (v != null) el.setAttribute("content", v); });
     $$("[data-lang-toggle] [data-i18n='lang.switch']").forEach((el) => el.setAttribute("lang", "en"));
   }
