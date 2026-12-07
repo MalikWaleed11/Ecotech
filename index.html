@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-concept>
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Preview: keeps search engines away until the site launches. Remove at launch. -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>EcoTech MENA website — redesign concept</title>
-  <meta name="description" data-i18n-content="meta.desc" content="EcoTech is an SAP Silver Partner and Odoo Gold Partner with 20+ years of ERP experience. From business discovery and process re-engineering to SAP, Microsoft Dynamics 365, Odoo, IBM and EcoPro implementations, master data and AI — across Egypt, Kuwait and Saudi Arabia." />
+  <title>EcoTech — SAP &amp; Odoo partner for ERP in Egypt, Kuwait and Saudi Arabia</title>
+  <meta name="description" data-i18n-content="meta.desc" content="EcoTech helps businesses choose, implement and support the right ERP: SAP, Odoo or EcoPro cloud ERP. 20+ years of experience, with offices in Egypt, Kuwait and Saudi Arabia." />
   <meta name="theme-color" content="#040B1E" />
-  <meta property="og:title" content="EcoTech MENA website — redesign concept (not the official site)" />
-  <meta property="og:description" content="Tailored SAP, Odoo and EcoPro cloud ERP solutions — from first consultation to long-term support." />
+  <meta property="og:title" content="EcoTech — your ERP partner in digital transformation" />
+  <meta property="og:description" content="SAP, Odoo and EcoPro cloud ERP, from first consultation to long-term support." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,10 +19,7 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <aside class="concept-tag" role="note">
-    <span data-i18n="concept.tag">Design concept, not the official EcoTech MENA website.</span>
-    <a href="https://ecotech-mena.com/" data-i18n="concept.link">Visit the real site</a>
-  </aside>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,1090 +30,406 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></symbol>
-      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
-      <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
       <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
-      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
       <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
       <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
-      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2 7 22l5-3 5 3-1.2-8.8"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-      <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5a3 3 0 0 0 3 3H14"/></symbol>
-      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
-      <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 14l1.2-4h1.6l1.2 4M10.4 12.6h3.2"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20v-5M9 20v-8M14 20v-6M19 20V9M3 11l5-4 5 3 7-6"/></symbol>
-      <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
-      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
-      <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
-      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
-      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
-      <symbol id="ind-mfg" viewBox="0 0 24 24"><path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M12 17h2M17 17h2"/></symbol>
-      <symbol id="ind-fmcg" viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v12H7V9l2-3z"/><path d="M7 13h10"/></symbol>
-      <symbol id="ind-retail" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18M9 20v-6h6v6"/></symbol>
-      <symbol id="ind-cons" viewBox="0 0 24 24"><path d="M4 21V5h10l6 4"/><path d="M14 5v16M8 21v-4h3v4M2 21h20"/><path d="M8 9h2M8 13h2"/></symbol>
-      <symbol id="ind-re" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M9 11h2M13 11h2"/></symbol>
-      <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0065FF"/><path d="M28 11H12v18h16M12 20h11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.6" cy="20" r="2.6" fill="#7FD3FF"/></symbol>
     </defs>
   </svg>
 
-  <!-- Preloader -->
-  <div class="preloader" aria-hidden="true">
-    <div class="pl-inner">
-      <svg class="pl-mark" viewBox="0 0 40 40">
-        <path class="pl-path" d="M28 11H12v18h16M12 20h11" />
-        <circle class="pl-dot" cx="27.6" cy="20" r="2.6" />
-      </svg>
-      <div class="pl-word">EcoTech</div>
-      <div class="pl-count"><span class="pl-num">0</span><small>%</small></div>
-    </div>
-    <div class="pl-bar"><span></span></div>
-  </div>
-
-  <!-- Page transition curtain (language switch) -->
-  <div class="curtain" aria-hidden="true"></div>
-
-  <!-- Custom cursor -->
-  <div class="cursor" aria-hidden="true"><div class="cursor-ring"></div><div class="cursor-dot"></div></div>
-
-  <!-- Scroll progress -->
-  <div class="progress" aria-hidden="true"><span></span></div>
-
-  <!-- Header -->
-  <header class="header">
+  <!-- ===================== Header ===================== -->
+  <header class="header" data-header>
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="EcoTech home">
-        <svg class="brand-mark"><use href="#mark"/></svg>
-        <span class="brand-word">Eco<b>Tech</b></span>
+      <a href="#top" class="brand" aria-label="EcoTech" data-i18n-aria="brand.home">
+        <img src="assets/logo.svg" alt="EcoTech" width="160" height="37" />
       </a>
 
-      <nav class="nav" aria-label="Main">
-        <a href="#approach" class="nav-link" data-i18n="nav.approach">Approach</a>
+      <nav class="nav" aria-label="Main" data-i18n-aria="nav.label">
         <a href="#solutions" class="nav-link" data-i18n="nav.solutions">Solutions</a>
-        <a href="#data" class="nav-link" data-i18n="nav.data">Data &amp; AI</a>
-        <a href="#industries" class="nav-link" data-i18n="nav.industries">Industries</a>
         <a href="#services" class="nav-link" data-i18n="nav.services">Services</a>
-        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About us</a>
+        <a href="#offices" class="nav-link" data-i18n="nav.offices">Offices</a>
       </nav>
 
       <div class="header-actions">
         <button class="lang-toggle" type="button" data-lang-toggle>
-          <svg class="ico"><use href="#i-globe"/></svg>
-          <span data-i18n="nav.lang">العربية</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span data-i18n="lang.switch" lang="ar">العربية</span>
         </button>
-        <a href="#contact" class="btn btn-primary btn-sm magnetic"><span data-i18n="nav.demo">Book a demo</span></a>
-        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" data-i18n-aria="nav.menu">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta"><span data-i18n="cta.demo">Book a demo</span></a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-burger data-i18n-aria="nav.menu">
           <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile menu -->
-  <div class="menu" aria-hidden="true">
-    <div class="menu-bg"></div>
-    <nav class="menu-nav" aria-label="Mobile">
-      <a href="#about" class="menu-link"><small>01</small><span data-i18n="nav.about">About</span></a>
-      <a href="#approach" class="menu-link"><small>02</small><span data-i18n="nav.approach">Approach</span></a>
-      <a href="#solutions" class="menu-link"><small>03</small><span data-i18n="nav.solutions">Solutions</span></a>
-      <a href="#pricing" class="menu-link"><small>04</small><span data-i18n="nav.pricing">Pricing</span></a>
-      <a href="#data" class="menu-link"><small>05</small><span data-i18n="nav.data">Data &amp; AI</span></a>
-      <a href="#industries" class="menu-link"><small>06</small><span data-i18n="nav.industries">Industries</span></a>
-      <a href="#services" class="menu-link"><small>07</small><span data-i18n="nav.services">Services</span></a>
-      <a href="#insights" class="menu-link"><small>08</small><span data-i18n="nav.insights">Insights</span></a>
-      <a href="#faq" class="menu-link"><small>09</small><span data-i18n="nav.faq">FAQ</span></a>
-      <a href="#offices" class="menu-link"><small>10</small><span data-i18n="nav.offices">Offices</span></a>
-      <a href="#contact" class="menu-link"><small>11</small><span data-i18n="nav.contact">Contact</span></a>
+  <div class="menu" id="menu" data-menu hidden>
+    <nav class="menu-nav" aria-label="Menu" data-i18n-aria="nav.menuLabel">
+      <a href="#solutions" class="menu-link" data-i18n="nav.solutions">Solutions</a>
+      <a href="#services" class="menu-link" data-i18n="nav.services">Services</a>
+      <a href="#about" class="menu-link" data-i18n="nav.about">About us</a>
+      <a href="#offices" class="menu-link" data-i18n="nav.offices">Offices</a>
+      <a href="#contact" class="btn btn-primary btn-lg menu-cta"><span data-i18n="cta.demo">Book a demo</span></a>
     </nav>
-    <div class="menu-foot">
-      <button class="lang-toggle" type="button" data-lang-toggle>
-        <svg class="ico"><use href="#i-globe"/></svg>
-        <span data-i18n="nav.lang">العربية</span>
-      </button>
-      <a href="mailto:info@ecotechq8.com">info@ecotechq8.com</a>
-    </div>
   </div>
 
-  <!-- Service details drawer (content is built from js/catalogue.js) -->
-  <div class="drawer" aria-hidden="true">
-    <div class="drawer-backdrop" data-drawer-close></div>
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <div class="drawer-top">
-        <button class="drawer-back" type="button" data-drawer-back hidden>
-          <svg class="ico back-ico"><use href="#i-arrow"/></svg><span class="drawer-back-label">Back</span>
-        </button>
-        <span class="drawer-tag"></span>
-        <button class="drawer-close" type="button" data-drawer-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <main id="main">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
       </div>
-      <div class="drawer-body"></div>
-    </aside>
-  </div>
 
-  <div id="smooth-wrapper">
-    <div id="smooth-content">
-      <main>
-
-        <!-- ============ HERO ============ -->
-        <section class="hero" id="top">
-          <div class="hero-bg" aria-hidden="true">
-            <div class="hero-grid"></div>
-            <div class="blob blob-1"></div>
-            <div class="blob blob-2"></div>
-            <div class="blob blob-3"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <ul class="hero-badges" data-intro>
+            <li class="badge"><i class="dot dot-sap"></i><span data-i18n="hero.badge.sap">SAP Silver Partner</span></li>
+            <li class="badge"><i class="dot dot-odoo"></i><span data-i18n="hero.badge.odoo">Odoo Gold Partner</span></li>
+          </ul>
+          <h1 class="hero-title" data-intro data-i18n-html="hero.title">Your ERP partner in <em>digital transformation</em></h1>
+          <p class="hero-sub" data-intro data-i18n="hero.sub">Empowering businesses with tailored SAP, Odoo and EcoPro solutions to overcome challenges and thrive in the digital era.</p>
+          <div class="hero-ctas" data-intro>
+            <a href="#contact" class="btn btn-primary btn-lg">
+              <span data-i18n="cta.demo">Book a demo</span>
+              <svg class="ico flip" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+              <span data-i18n="cta.trial">Try EcoPro free for 14 days</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+            </a>
           </div>
+          <ul class="hero-stats" data-intro>
+            <li><strong><bdi>20+</bdi></strong><span data-i18n="hero.stat1">Years of ERP experience</span></li>
+            <li><strong>3</strong><span data-i18n="hero.stat2">Countries</span></li>
+            <li><strong>4</strong><span data-i18n="hero.stat3">Offices</span></li>
+          </ul>
+        </div>
 
-          <div class="container hero-inner">
-            <div class="hero-copy">
-              <div class="hero-badges" data-hero>
-                <span class="badge"><i class="dot dot-sap"></i><span data-i18n="hero.badge1">SAP Silver Partner</span></span>
-                <span class="badge"><i class="dot dot-odoo"></i><span data-i18n="hero.badge2">Odoo Gold Partner</span></span>
-              </div>
-
-              <h1 class="hero-title" data-split data-i18n-html="hero.title">Your ERP partner in <em>digital transformation</em></h1>
-
-              <p class="hero-sub" data-hero data-i18n="hero.sub">Tailored SAP, Odoo and cloud ERP solutions — from the first consultation to long-term support — that help businesses across the Middle East overcome challenges and thrive in the digital era.</p>
-
-              <div class="hero-ctas" data-hero>
-                <a href="#contact" class="btn btn-primary btn-lg magnetic">
-                  <span data-i18n="hero.cta1">Get a personalised demo</span>
-                  <svg class="ico flip"><use href="#i-arrow"/></svg>
-                </a>
-                <a href="#solutions" class="btn btn-ghost btn-lg magnetic">
-                  <span data-i18n="hero.cta2">Explore solutions</span>
-                </a>
-              </div>
-
-              <ul class="hero-stats" data-hero>
-                <li><strong>20+</strong><span data-i18n="hero.stat1">Years of ERP experience</span></li>
-                <li><strong>3</strong><span data-i18n="hero.stat2">Countries</span></li>
-                <li><strong>4</strong><span data-i18n="hero.stat3">Regional offices</span></li>
-                <li><strong>100+</strong><span data-i18n="hero.stat4">Successful projects</span></li>
-              </ul>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="orbit-spin">
+              <div class="node node-lg" style="--a:205deg;--r:var(--r1);--c:#3badff"><span class="node-inner"><i></i>SAP</span></div>
+              <div class="node node-lg" style="--a:335deg;--r:var(--r1);--c:#c58bb4"><span class="node-inner"><i></i>Odoo</span></div>
+              <div class="node node-lg" style="--a:90deg;--r:var(--r1);--c:#ff7a3d"><span class="node-inner"><i></i>EcoPro</span></div>
+              <div class="node node-sm" style="--a:270deg;--r:var(--r2)"><span class="node-inner" data-i18n="hero.node1">Finance</span></div>
+              <div class="node node-sm" style="--a:20deg;--r:var(--r2)"><span class="node-inner" data-i18n="hero.node2">Sales</span></div>
+              <div class="node node-sm" style="--a:145deg;--r:var(--r2)"><span class="node-inner" data-i18n="hero.node3">HR</span></div>
+              <div class="node node-sm" style="--a:205deg;--r:var(--r2)"><span class="node-inner" data-i18n="hero.node4">Inventory</span></div>
             </div>
-
-            <div class="hero-visual" aria-hidden="true">
-              <div class="orbit-wrap" data-depth="0.5">
-                <div class="ring ring-1">
-                  <span class="node" style="--a:0deg"><span class="node-inner"><i style="--c:#3BADFF"></i><span data-i18n="orbit.finance">Finance</span></span></span>
-                  <span class="node" style="--a:60deg"><span class="node-inner"><i style="--c:#7C5CFF"></i><span data-i18n="orbit.sales">Sales</span></span></span>
-                  <span class="node" style="--a:120deg"><span class="node-inner"><i style="--c:#12B886"></i><span data-i18n="orbit.hr">HR</span></span></span>
-                  <span class="node" style="--a:180deg"><span class="node-inner"><i style="--c:#FFB020"></i><span data-i18n="orbit.inventory">Inventory</span></span></span>
-                  <span class="node" style="--a:240deg"><span class="node-inner"><i style="--c:#FF5C8A"></i><span data-i18n="orbit.crm">CRM</span></span></span>
-                  <span class="node" style="--a:300deg"><span class="node-inner"><i style="--c:#00D1C1"></i><span data-i18n="orbit.procurement">Procurement</span></span></span>
-                </div>
-                <div class="ring ring-2">
-                  <span class="node node-sm" style="--a:30deg"><span class="node-inner"><span data-i18n="orbit.analytics">Analytics</span></span></span>
-                  <span class="node node-sm" style="--a:150deg"><span class="node-inner"><span data-i18n="orbit.marketing">Marketing</span></span></span>
-                  <span class="node node-sm" style="--a:270deg"><span class="node-inner"><span data-i18n="orbit.supply">Supply chain</span></span></span>
-                </div>
-                <div class="ring ring-3"></div>
-                <div class="core">
-                  <span class="core-pulse"></span><span class="core-pulse"></span>
-                  <svg class="core-mark"><use href="#mark"/></svg>
-                </div>
-              </div>
-
-              <div class="float-card card-dash" data-depth="1.2">
-                <div class="fc-head">
-                  <span data-i18n="dash.title">Business overview</span>
-                  <span class="live"><i></i><span data-i18n="dash.live">Live</span></span>
-                </div>
-                <svg class="fc-chart" viewBox="0 0 220 80" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="#3BADFF" stop-opacity=".45"/>
-                      <stop offset="1" stop-color="#3BADFF" stop-opacity="0"/>
-                    </linearGradient>
-                  </defs>
-                  <path class="fc-area" d="M0 62 C 20 58, 30 48, 50 50 S 85 30, 105 36 S 140 18, 160 22 S 200 6, 220 8 L220 80 L0 80Z" fill="url(#chartFill)"/>
-                  <path class="fc-line" d="M0 62 C 20 58, 30 48, 50 50 S 85 30, 105 36 S 140 18, 160 22 S 200 6, 220 8" fill="none" stroke="#3BADFF" stroke-width="2.5" stroke-linecap="round"/>
-                </svg>
-                <div class="fc-bars">
-                  <div><span data-i18n="dash.sales">Sales</span><b><i style="--w:82%"></i></b></div>
-                  <div><span data-i18n="dash.inventory">Inventory</span><b><i style="--w:64%"></i></b></div>
-                  <div><span data-i18n="dash.finance">Finance</span><b><i style="--w:91%"></i></b></div>
-                </div>
-              </div>
-
-              <div class="float-card card-live" data-depth="1.6">
-                <span class="cl-icon"><svg class="ico"><use href="#i-check"/></svg></span>
-                <div>
-                  <strong data-i18n="live.title">All modules connected</strong>
-                  <small data-i18n="live.sub">One source of truth</small>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <a href="#about" class="scroll-hint" aria-label="Scroll down">
-            <span data-i18n="hero.scroll">Scroll</span>
-            <i></i>
-          </a>
-        </section>
-
-        <!-- ============ MARQUEE ============ -->
-        <section class="marquee" aria-label="Platforms we deliver">
-          <div class="marquee-row">
-            <div class="marquee-track">
-              <span>SAP S/4HANA</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Microsoft Dynamics 365</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Odoo</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>EcoPro Cloud ERP</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>IBM Maximo</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>IBM watsonx</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>IBM Cognos</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Power BI</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>SAP SuccessFactors</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>SAP Ariba</span><svg class="ico"><use href="#i-star"/></svg>
-            </div>
-          </div>
-          <div class="marquee-row marquee-row--alt">
-            <div class="marquee-track">
-              <span>Business discovery</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Process re-engineering</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Master data</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Implementation</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>AI &amp; analytics</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Change management</span><svg class="ico"><use href="#i-star"/></svg>
-              <span>Managed services</span><svg class="ico"><use href="#i-star"/></svg>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ ABOUT ============ -->
-        <section class="about section" id="about">
-          <div class="container about-grid">
-            <div class="about-head">
-              <span class="eyebrow" data-reveal data-i18n="about.eyebrow">About us</span>
-              <h2 class="h2" data-split data-i18n-html="about.title">A global consultancy <em>empowering your growth</em></h2>
-              <p class="lead" data-reveal data-i18n="about.lead">For more than two decades, EcoTech has helped organisations choose, implement and run the ERP systems that power their business. We pair deep SAP and Odoo expertise with a hands-on partnership mindset — so your technology keeps pace with your ambition.</p>
-              <a href="#solutions" class="link-arrow" data-reveal>
-                <span data-i18n="about.link">Explore our ERP products</span>
-                <svg class="ico flip"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
-
-            <div class="pillars">
-              <article class="pillar">
-                <div class="pillar-top"><span class="pillar-ico"><svg class="ico"><use href="#i-award"/></svg></span><span class="pillar-num">01</span></div>
-                <h3 data-i18n="p1.title">Expertise</h3>
-                <p data-i18n="p1.text">With 20+ years of ERP experience, we deliver seamless SAP and Odoo integration and management.</p>
-              </article>
-              <article class="pillar">
-                <div class="pillar-top"><span class="pillar-ico"><svg class="ico"><use href="#i-sliders"/></svg></span><span class="pillar-num">02</span></div>
-                <h3 data-i18n="p2.title">Customized ERP solutions</h3>
-                <p data-i18n="p2.text">Tailored solutions that address your unique business goals and challenges — never one-size-fits-all.</p>
-              </article>
-              <article class="pillar">
-                <div class="pillar-top"><span class="pillar-ico"><svg class="ico"><use href="#i-users"/></svg></span><span class="pillar-num">03</span></div>
-                <h3 data-i18n="p3.title">Collaborative partnership</h3>
-                <p data-i18n="p3.text">We cultivate long-term relationships, integrating ourselves into your growth journey.</p>
-              </article>
-              <article class="pillar">
-                <div class="pillar-top"><span class="pillar-ico"><svg class="ico"><use href="#i-shield"/></svg></span><span class="pillar-num">04</span></div>
-                <h3 data-i18n="p4.title">Quality assurance</h3>
-                <p data-i18n="p4.text">Reliable, efficient and effective solutions, backed by an unwavering commitment to quality.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ STATEMENT ============ -->
-        <section class="statement">
-          <div class="container">
-            <p class="statement-text" data-statement data-i18n="statement.text">We don’t just implement software. We become part of your team — from the first workshop to every upgrade that follows.</p>
-          </div>
-        </section>
-
-        <!-- ============ APPROACH (value chain) ============ -->
-        <section class="approach section" id="approach">
-          <div class="container">
-            <div class="approach-head">
-              <div>
-                <span class="eyebrow" data-reveal data-i18n="vc.eyebrow">Our approach</span>
-                <h2 class="h2" data-split data-i18n-html="vc.title">One value chain, from <em>discovery to intelligence</em></h2>
-              </div>
-              <div>
-                <p class="lead" data-reveal data-i18n="vc.sub">Five connected stages take you from understanding how your business runs today to deciding with AI, with change management running alongside every one.</p>
-                <p class="vc-hint" data-reveal><svg class="ico"><use href="#i-arrow-ur"/></svg><span data-cat="ui.explore">Select any service to see what’s included</span></p>
-              </div>
-            </div>
-            <div data-render="approach"></div>
-          </div>
-        </section>
-
-        <!-- ============ SOLUTIONS ============ -->
-        <section class="solutions section" id="solutions">
-          <div class="container">
-            <div class="section-head">
-              <span class="eyebrow" data-reveal data-i18n="sol.eyebrow">Our platforms</span>
-              <h2 class="h2" data-split data-i18n-html="sol.title">Explore our <em>ERP products</em></h2>
-              <p class="lead" data-reveal data-i18n="sol.sub">SAP, Odoo and our own EcoPro, plus Microsoft Dynamics 365 and IBM Maximo, matched to your size, your industry and your ambitions.</p>
-            </div>
-
-            <div class="sol-stack">
-              <!-- SAP -->
-              <article class="sol-card sol-sap">
-                <div class="sol-inner">
-                  <div class="sol-info">
-                    <span class="sol-tag"><i class="dot dot-sap"></i><span data-i18n="sap.tag">SAP Silver Partner</span></span>
-                    <h3 class="sol-name">SAP</h3>
-                    <p data-i18n="sap.desc">Enterprise-grade ERP and business applications for organisations that need scale, compliance and intelligence across every function.</p>
-                    <div class="sol-actions">
-                      <a href="https://sap.ecotech-mena.com/sap-products/" target="_blank" rel="noopener" class="btn btn-light magnetic">
-                        <span data-i18n="sap.cta">Explore SAP solutions</span>
-                        <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                      </a>
-                      <button type="button" class="btn btn-ghost" data-item="sap"><span data-cat="ui.details">View details</span></button>
-                    </div>
-                  </div>
-                  <div class="sol-tiles">
-                    <a href="https://sap.ecotech-mena.com/sap-s-4hana-public-cloud/" target="_blank" rel="noopener" class="tile tile-wide"><small data-i18n="sap.erp">Cloud ERP</small><span>S/4HANA Public Cloud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-s-4hana-private-cloud/" target="_blank" rel="noopener" class="tile tile-wide"><small data-i18n="sap.erp">Cloud ERP</small><span>S/4HANA Private Cloud</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-success-factors/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.hcm">People</small><span>SuccessFactors</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-ariba/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.proc">Procurement</small><span>Ariba</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-signavio/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.process">Process</small><span>Signavio</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-sac/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.analytics">Analytics</small><span>SAC</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-emarsys/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.mkt">Marketing</small><span>Emarsys</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-ecommerce/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.com">Commerce</small><span>E-commerce</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-cx/" target="_blank" rel="noopener" class="tile"><small data-i18n="sap.cx">Customers</small><span>SAP CX</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                    <a href="https://sap.ecotech-mena.com/sap-products/" target="_blank" rel="noopener" class="tile tile-all"><small data-i18n="sap.portfolio">Portfolio</small><span data-i18n="sap.all">All products</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
-                  </div>
-                </div>
-              </article>
-
-              <!-- ODOO -->
-              <article class="sol-card sol-odoo">
-                <div class="sol-inner">
-                  <div class="sol-info">
-                    <span class="sol-tag"><i class="dot dot-odoo"></i><span data-i18n="odoo.tag">Odoo Gold Partner</span></span>
-                    <h3 class="sol-name">Odoo</h3>
-                    <p data-i18n="odoo.desc">A flexible, all-in-one suite of business apps that grows with you — implemented and customised to fit the way your teams actually work.</p>
-                    <div class="sol-actions">
-                      <a href="https://odoo.ecotech-mena.com/products/" target="_blank" rel="noopener" class="btn btn-light magnetic">
-                        <span data-i18n="odoo.cta">Explore Odoo apps</span>
-                        <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                      </a>
-                      <button type="button" class="btn btn-ghost" data-item="odoo"><span data-cat="ui.details">View details</span></button>
-                    </div>
-                  </div>
-                  <div class="sol-tiles sol-tiles--apps">
-                    <a href="https://odoo.ecotech-mena.com/finance/" target="_blank" rel="noopener" class="app"><i style="--c:#3BADFF"></i><span data-i18n="odoo.finance">Finance</span></a>
-                    <a href="https://odoo.ecotech-mena.com/sales/" target="_blank" rel="noopener" class="app"><i style="--c:#FF8A4C"></i><span data-i18n="odoo.sales">Sales</span></a>
-                    <a href="https://odoo.ecotech-mena.com/hr/" target="_blank" rel="noopener" class="app"><i style="--c:#12B886"></i><span data-i18n="odoo.hr">HR</span></a>
-                    <a href="https://odoo.ecotech-mena.com/%e2%81%a0supply-chain/" target="_blank" rel="noopener" class="app"><i style="--c:#FFC53D"></i><span data-i18n="odoo.supply">Supply chain</span></a>
-                    <a href="https://odoo.ecotech-mena.com/%e2%81%a0marketing/" target="_blank" rel="noopener" class="app"><i style="--c:#FF5C8A"></i><span data-i18n="odoo.marketing">Marketing</span></a>
-                    <a href="https://odoo.ecotech-mena.com/websites/" target="_blank" rel="noopener" class="app"><i style="--c:#00D1C1"></i><span data-i18n="odoo.websites">Websites</span></a>
-                    <a href="https://odoo.ecotech-mena.com/productivity/" target="_blank" rel="noopener" class="app"><i style="--c:#B38CFF"></i><span data-i18n="odoo.productivity">Productivity</span></a>
-                    <a href="https://odoo.ecotech-mena.com/products/" target="_blank" rel="noopener" class="app app-all"><i style="--c:#fff"></i><span data-i18n="odoo.all">All apps</span></a>
-                  </div>
-                </div>
-              </article>
-
-              <!-- ECOPRO -->
-              <article class="sol-card sol-eco">
-                <div class="sol-inner">
-                  <div class="sol-info">
-                    <span class="sol-tag"><svg class="ico"><use href="#i-cloud"/></svg><span data-i18n="eco.tag">Cloud ERP · Monthly subscription</span></span>
-                    <h3 class="sol-name">EcoPro</h3>
-                    <p data-i18n="eco.desc">Our own cloud ERP for growing businesses. Control sales, purchasing, inventory and accounting in real time — from one simple, secure platform.</p>
-                    <div class="sol-actions">
-                      <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener" class="btn btn-light magnetic">
-                        <span data-i18n="eco.cta">Start your 14-day free trial</span>
-                        <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                      </a>
-                      <button type="button" class="btn btn-ghost" data-item="ecopro"><span data-cat="ui.details">View details</span></button>
-                    </div>
-                  </div>
-                  <div class="eco-visual">
-                    <div class="eco-window">
-                      <div class="eco-bar"><i></i><i></i><i></i><span>ecopro.cloud</span></div>
-                      <div class="eco-body">
-                        <div class="eco-side">
-                          <span class="on" data-i18n="eco.f1">Sales</span>
-                          <span data-i18n="eco.f2">Purchasing</span>
-                          <span data-i18n="eco.f3">Inventory</span>
-                          <span data-i18n="eco.f4">Accounting</span>
-                        </div>
-                        <div class="eco-main">
-                          <div class="eco-kpis"><b></b><b></b><b></b></div>
-                          <div class="eco-cols"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:75%"></i><i style="--h:58%"></i><i style="--h:88%"></i><i style="--h:70%"></i></div>
-                        </div>
-                      </div>
-                    </div>
-                    <span class="eco-badge"><b>14</b><span data-i18n="eco.trial">days free</span></span>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- more platforms (built from js/catalogue.js) -->
-            <div class="sol-more">
-              <h3 class="sol-more-title" data-reveal data-i18n="sol.more">More platforms we implement</h3>
-              <div class="more-grid" data-render="more"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ SAP CLOUD PATHS (GROW vs RISE) ============ -->
-        <section class="cloud section" id="cloud">
-          <div class="cloud-glow" aria-hidden="true"></div>
-          <div class="container">
-            <div class="approach-head">
-              <div>
-                <span class="eyebrow eyebrow--light" data-reveal data-i18n="cloud.eyebrow">SAP in the cloud</span>
-                <h2 class="h2" data-split data-i18n-html="cloud.title">Two paths to <em>SAP S/4HANA Cloud</em></h2>
-              </div>
-              <p class="lead" data-reveal data-i18n="cloud.sub">GROW with SAP and RISE with SAP both take you to SAP S/4HANA Cloud. The right one depends on your size, how standard your processes are and how far you need to customise.</p>
-            </div>
-
-            <div class="path-grid">
-              <article class="path path--grow">
-                <span class="path-word" aria-hidden="true">GROW</span>
-                <span class="sol-tag"><svg class="ico"><use href="#i-trend"/></svg><span data-i18n="cloud.grow.kicker">Public cloud · Small &amp; mid-sized businesses</span></span>
-                <h3>GROW with SAP</h3>
-                <p data-i18n="cloud.grow.text">A pre-configured SAP S/4HANA Cloud, Public Edition, with ready-made best-practice processes that get growing companies live fast and let them add capability as they scale.</p>
-                <ul class="path-list">
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.grow.f1">Pre-configured processes for a fast start</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.grow.f2">Quick onboarding and fast time to value</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.grow.f3">Lower total cost of ownership</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.grow.f4">Start small and expand as you grow</span></li>
-                </ul>
-                <a href="https://ecotech-mena.com/sap/grow-with-sap/" target="_blank" rel="noopener" class="btn btn-light magnetic">
-                  <span data-i18n="cloud.grow.cta">Discover GROW with SAP</span>
-                  <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </article>
-
-              <article class="path path--rise">
-                <span class="path-word" aria-hidden="true">RISE</span>
-                <span class="sol-tag"><svg class="ico"><use href="#i-layers"/></svg><span data-i18n="cloud.rise.kicker">Private or public cloud · Large enterprises</span></span>
-                <h3>RISE with SAP</h3>
-                <p data-i18n="cloud.rise.text">Business transformation as a service: one contract that brings together SAP S/4HANA Cloud, infrastructure and expert services to modernise complex SAP landscapes.</p>
-                <ul class="path-list">
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.rise.f1">SAP S/4HANA Cloud, private or public edition</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.rise.f2">One contract for software, infrastructure and services</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.rise.f3">Process intelligence, embedded AI, automation and analytics</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="cloud.rise.f4">Migration tools and an SAP Business Network starter pack</span></li>
-                </ul>
-                <a href="https://ecotech-mena.com/sap/rise-with-sap/" target="_blank" rel="noopener" class="btn btn-light magnetic">
-                  <span data-i18n="cloud.rise.cta">Discover RISE with SAP</span>
-                  <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </article>
-            </div>
-
-            <table class="path-compare" data-reveal>
-              <caption data-i18n="cloud.c.title">How to choose</caption>
-              <thead>
-                <tr><th scope="col"><span class="sr-only" data-i18n="cloud.c.crit">Criteria</span></th><th scope="col">GROW with SAP</th><th scope="col">RISE with SAP</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" data-i18n="cloud.c1">Size &amp; complexity</th>
-                  <td data-label="GROW" data-i18n="cloud.c1.grow">Smaller companies with standard processes</td>
-                  <td data-label="RISE" data-i18n="cloud.c1.rise">Larger enterprises with complex, specific requirements</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="cloud.c2">Budget</th>
-                  <td data-label="GROW" data-i18n="cloud.c2.grow">Cost-effective for tighter budgets</td>
-                  <td data-label="RISE" data-i18n="cloud.c2.rise">A premium option for extensive transformation</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="cloud.c3">Customisation</th>
-                  <td data-label="GROW" data-i18n="cloud.c3.grow">Standard best practices, minimal customisation</td>
-                  <td data-label="RISE" data-i18n="cloud.c3.rise">Deep customisation and private hosting</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="cloud.c4">Main goal</th>
-                  <td data-label="GROW" data-i18n="cloud.c4.grow">Rapid growth and scalability</td>
-                  <td data-label="RISE" data-i18n="cloud.c4.rise">End-to-end business transformation</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="ecc-note" data-reveal>
-              <svg class="ico"><use href="#i-bolt"/></svg>
-              <p><b data-i18n="cloud.ecc.title">Still running SAP ECC?</b> <span data-i18n="cloud.ecc.text">Mainstream maintenance ends in 2027. We’ll assess your landscape and plan a clean move to S/4HANA.</span></p>
-              <a href="#contact" class="link-arrow">
-                <span data-i18n="cloud.ecc.cta">Plan my migration</span>
-                <svg class="ico flip"><use href="#i-arrow"/></svg>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ ECOPRO PRICING ============ -->
-        <section class="pricing section" id="pricing">
-          <div class="container">
-            <div class="pricing-head">
-              <div>
-                <span class="eyebrow" data-reveal data-i18n="price.eyebrow">EcoPro pricing</span>
-                <h2 class="h2" data-split data-i18n-html="price.title">Simple plans for <em>growing businesses</em></h2>
-                <p class="lead" data-reveal data-i18n="price.sub">Cloud hosting, backups and support come with every plan. Try EcoPro free for 14 days, then pay monthly or save 16% with annual billing.</p>
-              </div>
-              <div class="billing" role="group" aria-label="Billing period" data-i18n-aria="price.billing" data-reveal>
-                <button type="button" class="billing-opt" data-billing="month" aria-pressed="false"><span data-i18n="price.monthly">Monthly</span></button>
-                <button type="button" class="billing-opt is-on" data-billing="year" aria-pressed="true"><span data-i18n="price.yearly">Annually</span><small data-i18n="price.save">Save 16%</small></button>
-              </div>
-            </div>
-
-            <div class="plans">
-              <article class="plan">
-                <header>
-                  <h3 data-i18n="price.p1.name">Basic</h3>
-                  <p data-i18n="price.p1.for">For small businesses and start-ups</p>
-                </header>
-                <div class="plan-price">
-                  <span class="cur" data-i18n="price.cur">SAR</span>
-                  <s class="plan-was">299</s>
-                  <b data-month="299" data-year="249">249</b>
-                  <small data-i18n="price.per">/ month</small>
-                </div>
-                <p class="plan-billed" data-i18n="price.billedYear">Billed annually</p>
-                <ul class="plan-meta">
-                  <li><b>10</b><span data-i18n="price.users">Users</span></li>
-                  <li><b>1 GB</b><span data-i18n="price.storage">Storage</span></li>
-                  <li><b data-i18n="price.bk.m">Monthly</b><span data-i18n="price.backups">Backups</span></li>
-                </ul>
-                <ul class="plan-list">
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p1.f1">Cloud hosting</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p1.f2">Core business apps</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p1.f3">Email and help-desk support</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p1.f4">Simple custom reports (PDF / Excel)</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p1.f5">User guide and self-paced training videos</span></li>
-                </ul>
-                <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener" class="btn btn-outline btn-block">
-                  <span data-i18n="price.cta">Start free trial</span>
-                  <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </article>
-
-              <article class="plan plan--featured">
-                <span class="plan-ribbon" data-i18n="price.popular">Most popular</span>
-                <header>
-                  <h3 data-i18n="price.p2.name">Advanced</h3>
-                  <p data-i18n="price.p2.for">For businesses in their growth phase</p>
-                </header>
-                <div class="plan-price">
-                  <span class="cur" data-i18n="price.cur">SAR</span>
-                  <s class="plan-was">799</s>
-                  <b data-month="799" data-year="665">665</b>
-                  <small data-i18n="price.per">/ month</small>
-                </div>
-                <p class="plan-billed" data-i18n="price.billedYear">Billed annually</p>
-                <ul class="plan-meta">
-                  <li><b>25</b><span data-i18n="price.users">Users</span></li>
-                  <li><b>10 GB</b><span data-i18n="price.storage">Storage</span></li>
-                  <li><b data-i18n="price.bk.w">Weekly</b><span data-i18n="price.backups">Backups</span></li>
-                </ul>
-                <ul class="plan-list">
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p2.f1">Everything in Basic, plus advanced apps</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p2.f2">ZATCA-compliant e-invoicing setup</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p2.f3">10 hours of industry and workflow customisation</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p2.f4">Master data migration</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p2.f5">Priority support and advanced dashboards</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p2.f6">4-hour online training session</span></li>
-                </ul>
-                <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener" class="btn btn-light btn-block">
-                  <span data-i18n="price.cta">Start free trial</span>
-                  <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </article>
-
-              <article class="plan">
-                <header>
-                  <h3 data-i18n="price.p3.name">Premium</h3>
-                  <p data-i18n="price.p3.for">An enterprise-grade solution</p>
-                </header>
-                <div class="plan-price">
-                  <span class="cur" data-i18n="price.cur">SAR</span>
-                  <s class="plan-was">1,499</s>
-                  <b data-month="1,499" data-year="1,249">1,249</b>
-                  <small data-i18n="price.per">/ month</small>
-                </div>
-                <p class="plan-billed" data-i18n="price.billedYear">Billed annually</p>
-                <ul class="plan-meta">
-                  <li><b>50</b><span data-i18n="price.users">Users</span></li>
-                  <li><b>20 GB</b><span data-i18n="price.storage">Storage</span></li>
-                  <li><b data-i18n="price.bk.d">Daily</b><span data-i18n="price.backups">Backups</span></li>
-                </ul>
-                <ul class="plan-list">
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f1">Everything in Advanced</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f2">Dedicated account manager</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f3">30 hours of customisation and development</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f4">10 hours of advanced online training, plus 2 on-site sessions</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f5">Mobile app access and a free SSL certificate</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f6">Muqeem integration and Saudi regulatory compliance</span></li>
-                  <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="price.p3.f7">Industry-specific apps</span></li>
-                </ul>
-                <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener" class="btn btn-outline btn-block">
-                  <span data-i18n="price.cta">Start free trial</span>
-                  <svg class="ico"><use href="#i-arrow-ur"/></svg>
-                </a>
-              </article>
-            </div>
-
-            <p class="plan-note" data-reveal data-i18n="price.note">Prices in Saudi riyals (SAR) per month. Add apps or users, upgrade or cancel at any time, with no long-term contract.</p>
-          </div>
-        </section>
-
-        <!-- ============ ERP LIFECYCLE ============ -->
-        <section class="lifecycle section" id="lifecycle">
-          <div class="container lc-grid">
-            <div class="lc-head">
-              <span class="eyebrow" data-reveal data-i18n="lc.eyebrow">ERP implementation</span>
-              <h2 class="h2" data-split data-i18n-html="lc.title">From advisory to go-live, <em>end to end</em></h2>
-              <div data-render="lc-intro"></div>
-            </div>
-            <div class="lc-list" data-render="lc-steps"></div>
-          </div>
-        </section>
-
-        <!-- ============ DATA & AI ============ -->
-        <section class="data section" id="data">
-          <div class="data-glow" aria-hidden="true"></div>
-          <div class="container">
-            <div class="section-head">
-              <span class="eyebrow eyebrow--light" data-reveal data-i18n="data.eyebrow">Data &amp; AI</span>
-              <h2 class="h2" data-split data-i18n-html="data.title">From one source of truth to <em>intelligent decisions</em></h2>
-              <p class="lead" data-reveal data-i18n="data.sub">Clean, governed master data is the foundation. Analytics and AI turn it into foresight.</p>
-            </div>
-            <div class="mdm" data-render="mdm"></div>
-            <div class="ai-block" data-render="ai"></div>
-          </div>
-        </section>
-
-        <!-- ============ INDUSTRIES ============ -->
-        <section class="industries section" id="industries">
-          <div class="container">
-            <div class="approach-head">
-              <div>
-                <span class="eyebrow" data-reveal data-i18n="ind.eyebrow">Industries</span>
-                <h2 class="h2" data-split data-i18n-html="ind.title">Built for the way <em>your industry</em> works</h2>
-              </div>
-              <p class="lead" data-reveal data-i18n="ind.sub">Each sector has its own pain points. Here is how we solve them, and which services and platforms we bring.</p>
-            </div>
-            <div data-render="industries"></div>
-          </div>
-        </section>
-
-        <!-- ============ SERVICES (horizontal) ============ -->
-        <section class="services" id="services">
-          <div class="services-pin">
-            <div class="container services-head">
-              <div>
-                <span class="eyebrow eyebrow--light" data-reveal data-i18n="svc.eyebrow">Services</span>
-                <h2 class="h2" data-split data-i18n-html="svc.title">Comprehensive services for <em>every stage</em> of your journey</h2>
-              </div>
-              <div class="services-side">
-                <p class="lead" data-reveal data-i18n="svc.sub">From implementation to ongoing support, we’re with you at every step.</p>
-                <div class="svc-steps" aria-hidden="true">
-                  <span class="is-active">01</span><span>02</span><span>03</span><span>04</span><span>05</span>
-                </div>
-                <div class="svc-progress" aria-hidden="true"><span></span></div>
-              </div>
-            </div>
-
-            <div class="h-track">
-              <article class="svc-panel">
-                <span class="svc-num">01</span>
-                <span class="svc-ico"><svg class="ico"><use href="#i-search"/></svg></span>
-                <h3 data-i18n="s1.title">ERP consultation</h3>
-                <p data-i18n="s1.text">Expert assessments to understand your requirements and recommend the ERP solution that truly fits.</p>
-                <ul class="svc-tags"><li data-i18n="s1.t1">Requirements assessment</li><li data-i18n="s1.t2">Fit-gap analysis</li><li data-i18n="s1.t3">Solution roadmap</li></ul>
-              </article>
-              <article class="svc-panel">
-                <span class="svc-num">02</span>
-                <span class="svc-ico"><svg class="ico"><use href="#i-layers"/></svg></span>
-                <h3 data-i18n="s2.title">Custom ERP implementation</h3>
-                <p data-i18n="s2.text">Seamless integration of ERP into your existing processes — minimal disruption, maximum productivity.</p>
-                <ul class="svc-tags"><li data-i18n="s2.t1">Data migration</li><li data-i18n="s2.t2">Process integration</li><li data-i18n="s2.t3">Go-live planning</li></ul>
-              </article>
-              <article class="svc-panel">
-                <span class="svc-num">03</span>
-                <span class="svc-ico"><svg class="ico"><use href="#i-tool"/></svg></span>
-                <h3 data-i18n="s3.title">System customization</h3>
-                <p data-i18n="s3.text">We tailor the platform to your unique operational requirements, enhancing functionality and the experience for your team.</p>
-                <ul class="svc-tags"><li data-i18n="s3.t1">Custom modules</li><li data-i18n="s3.t2">Workflows &amp; reports</li><li data-i18n="s3.t3">User experience</li></ul>
-              </article>
-              <article class="svc-panel">
-                <span class="svc-num">04</span>
-                <span class="svc-ico"><svg class="ico"><use href="#i-refresh"/></svg></span>
-                <h3 data-i18n="s4.title">Maintenance &amp; upgrades</h3>
-                <p data-i18n="s4.text">Regular maintenance and updates keep your system performing at its best, with the latest features.</p>
-                <ul class="svc-tags"><li data-i18n="s4.t1">Performance tuning</li><li data-i18n="s4.t2">Version upgrades</li><li data-i18n="s4.t3">Health checks</li></ul>
-              </article>
-              <article class="svc-panel">
-                <span class="svc-num">05</span>
-                <span class="svc-ico"><svg class="ico"><use href="#i-headset"/></svg></span>
-                <h3 data-i18n="s5.title">After-sales support</h3>
-                <p data-i18n="s5.text">Our commitment doesn’t end at go-live: continuous support including system updates, troubleshooting and user training.</p>
-                <ul class="svc-tags"><li data-i18n="s5.t1">Troubleshooting</li><li data-i18n="s5.t2">User training</li><li data-i18n="s5.t3">System updates</li></ul>
-              </article>
-              <article class="svc-panel svc-panel--cta">
-                <h3 data-i18n="svc.cta.title">Ready to start your journey?</h3>
-                <p data-i18n="svc.cta.text">Tell us where you are today — we’ll map the path to where you want to be.</p>
-                <a href="#contact" class="btn btn-primary btn-lg magnetic">
-                  <span data-i18n="svc.cta.btn">Talk to an expert</span>
-                  <svg class="ico flip"><use href="#i-arrow"/></svg>
-                </a>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ STATS ============ -->
-        <section class="stats">
-          <div class="container stats-grid">
-            <div class="stat"><div class="stat-num"><span data-count="20">20</span><em>+</em></div><p data-i18n="stats.1">Years of ERP experience</p></div>
-            <div class="stat"><div class="stat-num"><span data-count="3">3</span></div><p data-i18n="stats.2">Countries — Egypt, Kuwait &amp; Saudi Arabia</p></div>
-            <div class="stat"><div class="stat-num"><span data-count="4">4</span></div><p data-i18n="stats.3">Offices across the region</p></div>
-            <div class="stat"><div class="stat-num"><span data-count="8">8</span></div><p data-i18n="stats.4">Platforms we deliver — from SAP and Microsoft to IBM</p></div>
-          </div>
-        </section>
-
-        <!-- ============ INSIGHTS ============ -->
-        <section class="insights section" id="insights">
-          <div class="container">
-            <div class="approach-head">
-              <div>
-                <span class="eyebrow" data-reveal data-i18n="ins.eyebrow">Insights</span>
-                <h2 class="h2" data-split data-i18n-html="ins.title">Ideas from <em>our consultants</em></h2>
-              </div>
-              <div>
-                <p class="lead" data-reveal data-i18n="ins.sub">Practical guides on SAP, Odoo and ERP strategy, written for business and IT leaders across the Middle East.</p>
-                <a href="https://ecotech-mena.com/sap/blogs/" target="_blank" rel="noopener" class="link-arrow" data-reveal>
-                  <span data-i18n="ins.all">Read all SAP articles</span>
-                  <svg class="ico flip"><use href="#i-arrow"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <div class="posts">
-              <a class="post" href="https://ecotech-mena.com/sap/the-practical-guide-to-rise-with-sap-migration/" target="_blank" rel="noopener">
-                <div class="post-top"><span class="post-tag post-tag--sap">SAP</span><span class="post-lang" data-i18n="ins.lang.en">Guide</span></div>
-                <h3 data-i18n="ins.1.t">The practical guide to RISE with SAP migration</h3>
-                <p data-i18n="ins.1.d">Why data quality and governance, more than the move itself, decide whether a RISE migration succeeds, and how to prepare before ECC support ends.</p>
-                <span class="post-more"><span data-i18n="ins.read">Read article</span><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
-              </a>
-              <a class="post" href="https://ecotech-mena.com/sap/supply-chain-optimization-with-sap-a-value-chain-guide-for-mena-leaders/" target="_blank" rel="noopener">
-                <div class="post-top"><span class="post-tag post-tag--sap">SAP</span><span class="post-lang" data-i18n="ins.lang.en">Guide</span></div>
-                <h3 data-i18n="ins.2.t">Supply chain optimisation with SAP: a value-chain guide</h3>
-                <p data-i18n="ins.2.d">Supply-chain issues often look like software problems but start in process and data. Here is where SAP makes the real difference.</p>
-                <span class="post-more"><span data-i18n="ins.read">Read article</span><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
-              </a>
-              <a class="post" href="https://ecotech-mena.com/sap/sap-autonomous-enterprise-in-logistics-a-mena-guide/" target="_blank" rel="noopener">
-                <div class="post-top"><span class="post-tag post-tag--sap">SAP</span><span class="post-lang" data-i18n="ins.lang.en">Guide</span></div>
-                <h3 data-i18n="ins.3.t">SAP Autonomous Enterprise in logistics</h3>
-                <p data-i18n="ins.3.d">Moving logistics from rear-view reporting to real-time operations across transport and warehouse management.</p>
-                <span class="post-more"><span data-i18n="ins.read">Read article</span><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
-              </a>
-              <a class="post" href="https://ecotech-mena.com/sap/clean-core-strategy-with-sap-a-practical-mena-guide/" target="_blank" rel="noopener">
-                <div class="post-top"><span class="post-tag post-tag--sap">SAP</span><span class="post-lang" data-i18n="ins.lang.en">Guide</span></div>
-                <h3 data-i18n="ins.4.t">Clean core strategy with SAP</h3>
-                <p data-i18n="ins.4.d">What a clean core is, why staying close to standard pays off, and how to extend SAP without locking yourself in.</p>
-                <span class="post-more"><span data-i18n="ins.read">Read article</span><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
-              </a>
-              <a class="post" href="https://odoo.ecotech-mena.com/%d8%af%d9%84%d9%8a%d9%84-odoo-20-%d8%a7%d9%84%d8%b4%d8%a7%d9%85%d9%84-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%88%d8%a7%d9%84%d8%ac%d9%8a%d9%84/" target="_blank" rel="noopener">
-                <div class="post-top"><span class="post-tag post-tag--odoo">Odoo</span><span class="post-lang" data-i18n="ins.lang.ar">Article in Arabic</span></div>
-                <h3 data-i18n="ins.5.t">Odoo 20 and AI: the complete upgrade guide</h3>
-                <p data-i18n="ins.5.d">What’s new in Odoo 20’s AI features, and what to plan for before you upgrade.</p>
-                <span class="post-more"><span data-i18n="ins.read">Read article</span><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
-              </a>
-              <a class="post" href="https://odoo.ecotech-mena.com/%d9%86%d8%b8%d8%a7%d9%85-erp-%d9%83%d9%8a%d9%81-%d8%aa%d8%af%d9%8a%d8%b1-%d9%85%d8%b4%d8%a7%d8%b1%d9%8a%d8%b9%d9%83-%d9%85%d9%86-%d8%a7%d9%84%d9%85%d9%86%d8%a7%d9%82%d8%b5%d8%a7%d8%aa-%d8%ad%d8%aa/" target="_blank" rel="noopener">
-                <div class="post-top"><span class="post-tag post-tag--odoo">Odoo</span><span class="post-lang" data-i18n="ins.lang.ar">Article in Arabic</span></div>
-                <h3 data-i18n="ins.6.t">Managing projects with ERP, from tender to handover</h3>
-                <p data-i18n="ins.6.d">How one system keeps project costs under control from the bid stage through to delivery.</p>
-                <span class="post-more"><span data-i18n="ins.read">Read article</span><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ FAQ ============ -->
-        <section class="faq section" id="faq">
-          <div class="container faq-grid">
-            <div class="faq-head">
-              <span class="eyebrow" data-reveal data-i18n="faq.eyebrow">FAQ</span>
-              <h2 class="h2" data-split data-i18n-html="faq.title">Questions we <em>hear often</em></h2>
-              <p class="lead" data-reveal data-i18n="faq.sub">Can’t find what you’re looking for? Ask our team directly.</p>
-              <div data-reveal>
-                <a href="#contact" class="btn btn-primary magnetic faq-cta">
-                  <span data-i18n="faq.cta">Ask an expert</span>
-                  <svg class="ico flip"><use href="#i-arrow"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <div class="faq-list">
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.1.q">How long does an ERP implementation take?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.1.a">It depends on scope. Focused cloud tools such as SAP Analytics Cloud can go live in a few weeks, while a full ERP usually takes several months. We agree a realistic plan with you during discovery.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.2.q">Will it work with the systems we already use?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.2.a">Yes. SAP, Odoo and EcoPro all integrate with SAP and non-SAP systems. We review your current landscape first, so data stays consistent everywhere.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.3.q">What’s the difference between S/4HANA Public and Private Cloud?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.3.a">Public Cloud is a standardised, multi-tenant edition that deploys quickly and updates automatically. Private Cloud runs in an environment dedicated to you and can be configured deeply for complex or industry-specific processes.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.4.q">Should we choose GROW with SAP or RISE with SAP?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.4.a">GROW suits small and mid-sized companies that want standard processes and a fast start. RISE suits larger enterprises with complex requirements and a broader transformation in mind. We’ll help you decide during a free demo.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.5.q">Do you train our teams?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.5.a">Yes. We run remote and on-site training tailored to each role, so your people use the system with confidence from day one.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.6.q">Does EcoPro support Arabic?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.6.a">Fully, from the interface to reports and dashboards.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.7.q">Do we need an IT team to run EcoPro?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.7.a">No. We host, back up and update EcoPro for you, and our support team is one ticket away.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.8.q">Is there a long-term contract?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.8.a">No. EcoPro subscriptions are flexible, so you can add apps and users, upgrade or cancel when you need to. You can also export your data to Excel at any time.</p></div>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary><span data-i18n="faq.9.q">How is our data protected?</span><i aria-hidden="true"></i></summary>
-                <div class="faq-a"><p data-i18n="faq.9.a">Your data is stored on secured cloud servers with automatic backups: monthly, weekly or daily, depending on your plan.</p></div>
-              </details>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ OFFICES ============ -->
-        <section class="offices section" id="offices">
-          <div class="container offices-grid">
-            <div class="offices-info">
-              <span class="eyebrow eyebrow--light" data-reveal data-i18n="off.eyebrow">Get in touch</span>
-              <h2 class="h2" data-split data-i18n-html="off.title">Local teams, <em>regional reach</em></h2>
-              <p class="lead" data-reveal data-i18n="off.sub">Visit us, call us or drop us a line — there’s an EcoTech team close to you.</p>
-
-              <div class="office-list">
-                <article class="office" data-office="cai">
-                  <header><span class="cc">EG</span><h3 data-i18n="off.eg">Egypt</h3><small data-i18n="off.eg.city">Cairo</small></header>
-                  <p><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="off.eg.addr">1st Floor, Building 9V, Sector 1, Sarayat El Qatamya St., Maadi, Cairo</span></p>
-                  <div class="office-links">
-                    <a href="tel:+201009332285" dir="ltr"><svg class="ico"><use href="#i-phone"/></svg>+20 100 933 2285</a>
-                    <a href="mailto:info@ecotechq8.com"><svg class="ico"><use href="#i-mail"/></svg>info@ecotechq8.com</a>
-                  </div>
-                </article>
-                <article class="office" data-office="kwi">
-                  <header><span class="cc">KW</span><h3 data-i18n="off.kw">Kuwait</h3><small data-i18n="off.kw.city">Kuwait City</small></header>
-                  <p><svg class="ico"><use href="#i-pin"/></svg><span data-i18n="off.kw.addr">Silk Tower, 18th Floor, Jaber Al-Mubarak Street, Sharq, Kuwait City</span></p>
-                  <div class="office-links">
-                    <a href="tel:+96599757254" dir="ltr"><svg class="ico"><use href="#i-phone"/></svg>+965 9975 7254</a>
-                    <a href="mailto:info@ecotechq8.com"><svg class="ico"><use href="#i-mail"/></svg>info@ecotechq8.com</a>
-                  </div>
-                </article>
-                <article class="office" data-office="jed ryd">
-                  <header><span class="cc">SA</span><h3 data-i18n="off.sa">Saudi Arabia</h3><small data-i18n="off.sa.city">Jeddah &amp; Riyadh</small></header>
-                  <p><svg class="ico"><use href="#i-pin"/></svg><span><b data-i18n="off.sa.jed">Jeddah</b> — <span data-i18n="off.sa.jed.addr">Hira Street at King Abdulaziz Road</span></span></p>
-                  <p><svg class="ico"><use href="#i-pin"/></svg><span><b data-i18n="off.sa.ryd">Riyadh</b> — <span data-i18n="off.sa.ryd.addr">King Abdullah Road, Ishbiliyah</span></span></p>
-                  <div class="office-links">
-                    <a href="tel:+966565191505" dir="ltr"><svg class="ico"><use href="#i-phone"/></svg>+966 56 519 1505</a>
-                    <a href="mailto:info@ecotech-efad.com"><svg class="ico"><use href="#i-mail"/></svg>info@ecotech-efad.com</a>
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            <div class="map-wrap" aria-hidden="true">
-              <svg class="map" viewBox="0 0 600 400">
-                <defs>
-                  <radialGradient id="pinGlow"><stop offset="0" stop-color="#3BADFF" stop-opacity=".55"/><stop offset="1" stop-color="#3BADFF" stop-opacity="0"/></radialGradient>
-                  <linearGradient id="arcGrad" x1="0" x2="1"><stop offset="0" stop-color="#3BADFF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient>
-                </defs>
-                <g class="map-dots"></g>
-                <g class="map-arcs">
-                  <path id="arc1" class="arc" d="M81 99 Q290 20 499.5 115.75"/>
-                  <path id="arc2" class="arc" d="M499.5 115.75 Q540 180 467 232.25"/>
-                  <path id="arc3" class="arc" d="M467 232.25 Q380 300 279.75 312.75"/>
-                  <path id="arc4" class="arc" d="M279.75 312.75 Q130 260 81 99"/>
-                </g>
-                <g class="map-travelers">
-                  <circle class="traveler" r="3.5"/><circle class="traveler" r="3.5"/><circle class="traveler" r="3.5"/><circle class="traveler" r="3.5"/>
-                </g>
-                <g class="pin" data-office="cai" transform="translate(81 99)"><circle class="pin-glow" r="34" fill="url(#pinGlow)"/><circle class="pin-ring" r="9"/><circle class="pin-core" r="5"/><text y="30" text-anchor="middle" data-i18n="map.cairo">Cairo</text></g>
-                <g class="pin" data-office="kwi" transform="translate(499.5 115.75)"><circle class="pin-glow" r="34" fill="url(#pinGlow)"/><circle class="pin-ring" r="9"/><circle class="pin-core" r="5"/><text y="-20" text-anchor="middle" data-i18n="map.kuwait">Kuwait City</text></g>
-                <g class="pin" data-office="ryd" transform="translate(467 232.25)"><circle class="pin-glow" r="34" fill="url(#pinGlow)"/><circle class="pin-ring" r="9"/><circle class="pin-core" r="5"/><text y="30" text-anchor="middle" data-i18n="map.riyadh">Riyadh</text></g>
-                <g class="pin" data-office="jed" transform="translate(279.75 312.75)"><circle class="pin-glow" r="34" fill="url(#pinGlow)"/><circle class="pin-ring" r="9"/><circle class="pin-core" r="5"/><text y="30" text-anchor="middle" data-i18n="map.jeddah">Jeddah</text></g>
-              </svg>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ CONTACT ============ -->
-        <section class="contact section" id="contact">
-          <div class="contact-bg" aria-hidden="true"><div class="blob blob-c1"></div><div class="blob blob-c2"></div></div>
-          <div class="container contact-grid">
-            <div class="contact-copy">
-              <span class="eyebrow eyebrow--light" data-reveal data-i18n="contact.eyebrow">Let’s talk</span>
-              <h2 class="h-xl" data-split data-i18n-html="contact.title">Let the transformation <em>begin.</em></h2>
-              <p class="lead" data-reveal data-i18n="contact.sub">Get a personalised demo of our systems and see what the right ERP can do for your business.</p>
-              <ul class="contact-points" data-reveal>
-                <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="contact.p1">A personalised demo of our systems</span></li>
-                <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="contact.p2">Recommendations tailored to your business</span></li>
-                <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="contact.p3">Local teams in Egypt, Kuwait &amp; Saudi Arabia</span></li>
-              </ul>
-            </div>
-
-            <form class="contact-form" novalidate data-reveal>
-              <div class="form-row">
-                <label class="field">
-                  <span data-i18n="f.name">Full name</span>
-                  <input type="text" name="name" autocomplete="name" required />
-                </label>
-                <label class="field">
-                  <span data-i18n="f.company">Company</span>
-                  <input type="text" name="company" autocomplete="organization" />
-                </label>
-              </div>
-              <div class="form-row">
-                <label class="field">
-                  <span data-i18n="f.email">Work email</span>
-                  <input type="email" name="email" autocomplete="email" required />
-                </label>
-                <label class="field">
-                  <span data-i18n="f.phone">Phone</span>
-                  <input type="tel" name="phone" autocomplete="tel" dir="ltr" />
-                </label>
-              </div>
-
-              <fieldset class="field">
-                <legend data-i18n="f.interest">I’m interested in</legend>
-                <div class="chips">
-                  <label class="chip"><input type="radio" name="interest" value="SAP" checked /><span>SAP</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="Dynamics 365" /><span>Dynamics 365</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="Odoo" /><span>Odoo</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="EcoPro" /><span>EcoPro</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="IBM" /><span>IBM</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="Data & AI" /><span data-i18n="f.dataai">Data &amp; AI</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="Consulting" /><span data-i18n="f.consult">Consulting &amp; change</span></label>
-                  <label class="chip"><input type="radio" name="interest" value="Not sure yet" /><span data-i18n="f.unsure">Not sure yet</span></label>
-                </div>
-              </fieldset>
-
-              <label class="field">
-                <span data-i18n="f.country">Nearest office</span>
-                <select name="office">
-                  <option value="eg" data-i18n="off.eg">Egypt</option>
-                  <option value="kw" data-i18n="off.kw" selected>Kuwait</option>
-                  <option value="sa" data-i18n="off.sa">Saudi Arabia</option>
-                </select>
-              </label>
-
-              <label class="field">
-                <span data-i18n="f.message">How can we help?</span>
-                <textarea name="message" rows="4" required data-i18n-ph="f.message.ph" placeholder="Tell us a little about your business and goals…"></textarea>
-              </label>
-
-              <button type="submit" class="btn btn-primary btn-lg btn-block magnetic">
-                <span data-i18n="f.submit">Request my demo</span>
-                <svg class="ico flip"><use href="#i-arrow"/></svg>
-              </button>
-              <p class="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </section>
-      </main>
-
-      <!-- ============ FOOTER ============ -->
-      <footer class="footer">
-        <div class="container">
-          <div class="footer-top">
-            <div class="footer-brand">
-              <a href="#top" class="brand" aria-label="EcoTech home">
-                <svg class="brand-mark"><use href="#mark"/></svg>
-                <span class="brand-word">Eco<b>Tech</b></span>
-              </a>
-              <p data-i18n="footer.blurb">Your ERP partner in digital transformation — SAP, Odoo and EcoPro cloud ERP, delivered by local teams across Egypt, Kuwait and Saudi Arabia.</p>
-              <div class="socials">
-                <a href="https://www.linkedin.com/company/eco-tech-ecosystem-technologies-co-w-l-l/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a>
-                <a href="https://www.instagram.com/ecotech.kuwait" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
-              </div>
-            </div>
-
-            <div class="footer-col">
-              <h4 data-i18n="footer.odoo">Odoo apps</h4>
-              <a href="https://odoo.ecotech-mena.com/products/" target="_blank" rel="noopener" data-i18n="odoo.all">All apps</a>
-              <a href="https://odoo.ecotech-mena.com/hr/" target="_blank" rel="noopener" data-i18n="odoo.hr">HR</a>
-              <a href="https://odoo.ecotech-mena.com/sales/" target="_blank" rel="noopener" data-i18n="odoo.sales">Sales</a>
-              <a href="https://odoo.ecotech-mena.com/productivity/" target="_blank" rel="noopener" data-i18n="odoo.productivity">Productivity</a>
-              <a href="https://odoo.ecotech-mena.com/%e2%81%a0marketing/" target="_blank" rel="noopener" data-i18n="odoo.marketing">Marketing</a>
-              <a href="https://odoo.ecotech-mena.com/websites/" target="_blank" rel="noopener" data-i18n="odoo.websites">Websites</a>
-              <a href="https://odoo.ecotech-mena.com/%e2%81%a0supply-chain/" target="_blank" rel="noopener" data-i18n="odoo.supply">Supply chain</a>
-              <a href="https://odoo.ecotech-mena.com/finance/" target="_blank" rel="noopener" data-i18n="odoo.finance">Finance</a>
-            </div>
-
-            <div class="footer-col">
-              <h4 data-i18n="footer.sap">SAP products</h4>
-              <a href="https://sap.ecotech-mena.com/sap-s-4hana-public-cloud/" target="_blank" rel="noopener">S/4HANA Public Cloud</a>
-              <a href="https://sap.ecotech-mena.com/sap-s-4hana-private-cloud/" target="_blank" rel="noopener">S/4HANA Private Cloud</a>
-              <a href="https://sap.ecotech-mena.com/sap-success-factors/" target="_blank" rel="noopener">SuccessFactors</a>
-              <a href="https://sap.ecotech-mena.com/sap-ariba/" target="_blank" rel="noopener">Ariba</a>
-              <a href="https://sap.ecotech-mena.com/sap-signavio/" target="_blank" rel="noopener">Signavio</a>
-              <a href="https://sap.ecotech-mena.com/sap-sac/" target="_blank" rel="noopener">Analytics Cloud</a>
-              <a href="https://sap.ecotech-mena.com/sap-emarsys/" target="_blank" rel="noopener">Emarsys</a>
-              <a href="https://sap.ecotech-mena.com/sap-ecommerce/" target="_blank" rel="noopener">E-commerce</a>
-              <a href="https://sap.ecotech-mena.com/sap-cx/" target="_blank" rel="noopener">SAP CX</a>
-            </div>
-
-            <div class="footer-col">
-              <h4 data-i18n="footer.company">Company</h4>
-              <a href="#about" data-i18n="nav.about">About</a>
-              <a href="#approach" data-i18n="nav.approach">Approach</a>
-              <a href="#solutions" data-i18n="nav.solutions">Solutions</a>
-              <a href="#data" data-i18n="nav.data">Data &amp; AI</a>
-              <a href="#industries" data-i18n="nav.industries">Industries</a>
-              <a href="#services" data-i18n="nav.services">Services</a>
-              <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
-              <a href="#insights" data-i18n="nav.insights">Insights</a>
-              <a href="#faq" data-i18n="nav.faq">FAQ</a>
-              <a href="#offices" data-i18n="nav.offices">Offices</a>
-              <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener">EcoPro</a>
-              <a href="https://ecotech-mena.com/sap/careers/" target="_blank" rel="noopener" data-i18n="footer.careers">Careers</a>
-              <a href="#contact" data-i18n="nav.contact">Contact</a>
-            </div>
-          </div>
-
-          <div class="footer-giant" aria-hidden="true"><span>EcoTech</span></div>
-
-          <div class="footer-bottom">
-            <span>© 2026 EcoTech. <span data-i18n="footer.rights">All rights reserved.</span></span>
-            <button class="lang-toggle lang-toggle--plain" type="button" data-lang-toggle>
-              <svg class="ico"><use href="#i-globe"/></svg>
-              <span data-i18n="nav.lang">العربية</span>
-            </button>
-            <a href="#top" class="to-top"><span data-i18n="footer.top">Back to top</span> ↑</a>
+            <div class="core"><img src="assets/mark.svg" alt="" width="80" height="60" /></div>
           </div>
         </div>
-      </footer>
-    </div>
-  </div>
+      </div>
+    </section>
 
-  <!-- GSAP (all plugins are free since 3.13) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+    <!-- ===================== Solutions ===================== -->
+    <section class="section solutions" id="solutions">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="sol.eyebrow">Our solutions</span>
+          <h2 class="h2" data-i18n-html="sol.title">Which solution is <em>right for you?</em></h2>
+          <p class="lead" data-i18n="sol.lead">Three ways to run your business on a modern ERP. Not sure which one fits? Our consultants will help you choose.</p>
+        </div>
+
+        <div class="products">
+          <article class="product product--sap" data-reveal>
+            <div class="product-media"><img src="assets/sap.jpg" alt="SAP" width="900" height="516" loading="lazy" /></div>
+            <div class="product-body">
+              <span class="product-tag" data-i18n="sol.sap.tag">For large enterprises</span>
+              <h3>SAP</h3>
+              <p data-i18n="sol.sap.desc">World-class ERP for large companies with complex, multi-branch operations.</p>
+              <ul class="chips" dir="ltr">
+                <li>S/4HANA Cloud</li><li>SuccessFactors</li><li>Ariba</li><li>Signavio</li><li>Analytics Cloud</li><li>SAP CX</li>
+              </ul>
+              <a href="https://sap.ecotech-mena.com/" target="_blank" rel="noopener" class="product-link">
+                <span data-i18n="sol.sap.link">Explore SAP solutions</span>
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="product product--odoo" data-reveal>
+            <div class="product-media"><img src="assets/odoo.jpg" alt="Odoo" width="900" height="516" loading="lazy" /></div>
+            <div class="product-body">
+              <span class="product-tag" data-i18n="sol.odoo.tag">For growing businesses</span>
+              <h3>Odoo</h3>
+              <p data-i18n="sol.odoo.desc">One easy platform with apps for every team. Start with what you need and add more as you grow.</p>
+              <ul class="chips">
+                <li data-i18n="app.finance">Finance</li><li data-i18n="app.sales">Sales</li><li data-i18n="app.hr">HR</li><li data-i18n="app.supply">Supply Chain</li><li data-i18n="app.marketing">Marketing</li><li data-i18n="app.websites">Websites</li><li data-i18n="app.productivity">Productivity</li>
+              </ul>
+              <a href="https://odoo.ecotech-mena.com/" target="_blank" rel="noopener" class="product-link">
+                <span data-i18n="sol.odoo.link">Explore Odoo apps</span>
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="product product--ecopro" data-reveal>
+            <div class="product-media">
+              <img src="assets/ecopro.jpg" alt="EcoPro" width="900" height="517" loading="lazy" />
+              <span class="ribbon" data-i18n="sol.eco.ribbon">14-day free trial</span>
+            </div>
+            <div class="product-body">
+              <span class="product-tag" data-i18n="sol.eco.tag">Ready to use · Monthly plan</span>
+              <h3>EcoPro</h3>
+              <p data-i18n="sol.eco.desc">Our own cloud ERP. Sales, accounting, inventory, HR and CRM in one secure platform, ready from day one.</p>
+              <ul class="chips">
+                <li data-i18n="app.sales">Sales</li><li data-i18n="app.accounting">Accounting</li><li data-i18n="app.inventory">Inventory</li><li data-i18n="app.hr">HR</li><li data-i18n="app.operations">Operations</li><li>CRM</li>
+              </ul>
+              <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener" class="product-link">
+                <span data-i18n="sol.eco.link">Start your free trial</span>
+                <svg class="ico" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="helpbar" data-reveal>
+          <div>
+            <strong data-i18n="sol.help.title">Not sure which one you need?</strong>
+            <span data-i18n="sol.help.text">Tell us about your business and we’ll recommend the right fit.</span>
+          </div>
+          <a href="#contact" class="btn btn-primary">
+            <span data-i18n="sol.help.cta">Talk to an expert</span>
+            <svg class="ico flip" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Services ===================== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head section-head--light" data-reveal>
+          <span class="eyebrow eyebrow--light" data-i18n="srv.eyebrow">Services</span>
+          <h2 class="h2" data-i18n-html="srv.title">Services for <em>every stage</em> of your journey</h2>
+          <p class="lead" data-i18n="srv.lead">From the first consultation to long-term support, we’re with you at every step.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <div class="step-top"><span class="step-ico"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><span class="step-num">01</span></div>
+            <h3 data-i18n="srv.s1.t">ERP consultation</h3>
+            <p data-i18n="srv.s1.d">Expert assessments to understand your needs and recommend the right ERP for your goals.</p>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step-top"><span class="step-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="step-num">02</span></div>
+            <h3 data-i18n="srv.s2.t">Implementation</h3>
+            <p data-i18n="srv.s2.d">Seamless integration into your existing processes, with minimal disruption and maximum productivity.</p>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step-top"><span class="step-ico"><svg class="ico" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="step-num">03</span></div>
+            <h3 data-i18n="srv.s3.t">Customization</h3>
+            <p data-i18n="srv.s3.d">We tailor the system to how your team works, improving functionality and user experience.</p>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step-top"><span class="step-ico"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="step-num">04</span></div>
+            <h3 data-i18n="srv.s4.t">Maintenance &amp; upgrades</h3>
+            <p data-i18n="srv.s4.d">Regular maintenance and updates for the best performance and the latest features.</p>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step-top"><span class="step-ico"><svg class="ico" aria-hidden="true"><use href="#i-headset"/></svg></span><span class="step-num">05</span></div>
+            <h3 data-i18n="srv.s5.t">Support &amp; training</h3>
+            <p data-i18n="srv.s5.d">Continuous support after go-live, including updates, troubleshooting and user training.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== About ===================== -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-media" data-reveal>
+          <img class="about-photo" src="assets/team.webp" alt="EcoTech consultants working with a client" data-i18n-alt="about.photoAlt" width="588" height="375" loading="lazy" />
+          <div class="partner-card">
+            <span data-i18n="about.partner">Certified partner</span>
+            <div class="partner-logos">
+              <img src="assets/badge-sap.png" alt="SAP Silver Partner" width="110" height="64" loading="lazy" />
+              <img src="assets/badge-odoo.png" alt="Odoo Gold Partner" width="131" height="64" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <div data-reveal>
+            <span class="eyebrow" data-i18n="about.eyebrow">About us</span>
+            <h2 class="h2" data-i18n-html="about.title">Global consultancy <em>empowering your growth</em></h2>
+            <p class="lead" data-i18n="about.lead">For more than 20 years, EcoTech has helped businesses across Egypt, Kuwait and Saudi Arabia choose, implement and get the most out of their ERP.</p>
+          </div>
+          <ul class="pillars">
+            <li class="pillar" data-reveal>
+              <span class="pillar-ico"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg></span>
+              <div><h3 data-i18n="about.p1.t">Expertise</h3><p data-i18n="about.p1.d">20+ years of ERP experience in SAP and Odoo integration and management.</p></div>
+            </li>
+            <li class="pillar" data-reveal>
+              <span class="pillar-ico"><svg class="ico" aria-hidden="true"><use href="#i-tool"/></svg></span>
+              <div><h3 data-i18n="about.p2.t">Customized solutions</h3><p data-i18n="about.p2.d">Solutions tailored to your unique business goals and challenges.</p></div>
+            </li>
+            <li class="pillar" data-reveal>
+              <span class="pillar-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <div><h3 data-i18n="about.p3.t">Long-term partnership</h3><p data-i18n="about.p3.d">We build lasting relationships and become part of your growth journey.</p></div>
+            </li>
+            <li class="pillar" data-reveal>
+              <span class="pillar-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <div><h3 data-i18n="about.p4.t">Quality assurance</h3><p data-i18n="about.p4.d">Reliable, efficient solutions backed by our commitment to quality.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Offices ===================== -->
+    <section class="section offices" id="offices">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow" data-i18n="off.eyebrow">Our offices</span>
+          <h2 class="h2" data-i18n-html="off.title">Close to you in <em>three countries</em></h2>
+        </div>
+
+        <div class="office-grid">
+          <article class="office" data-reveal>
+            <div class="office-head"><img src="assets/flag-eg.png" alt="" width="40" height="40" loading="lazy" /><h3 data-i18n="off.eg">Egypt</h3></div>
+            <p class="office-addr">
+              <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span data-i18n="off.eg.addr">1st Floor, Building 9V, Sector 1, Sarayat El Qatamya St., Maadi, Cairo</span>
+            </p>
+            <ul class="office-contact">
+              <li><a href="tel:+201009332285"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><bdi dir="ltr">+20 100 933 2285</bdi></a></li>
+              <li><a href="mailto:info@ecotechq8.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><bdi dir="ltr">info@ecotechq8.com</bdi></a></li>
+            </ul>
+          </article>
+
+          <article class="office" data-reveal>
+            <div class="office-head"><img src="assets/flag-kw.png" alt="" width="40" height="40" loading="lazy" /><h3 data-i18n="off.kw">Kuwait</h3></div>
+            <p class="office-addr">
+              <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span data-i18n="off.kw.addr">Silk Tower, 18th Floor, Jaber Al-Mubarak Street, Sharq, Kuwait City</span>
+            </p>
+            <ul class="office-contact">
+              <li><a href="tel:+96599757254"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><bdi dir="ltr">+965 9975 7254</bdi></a></li>
+              <li><a href="mailto:info@ecotechq8.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><bdi dir="ltr">info@ecotechq8.com</bdi></a></li>
+            </ul>
+          </article>
+
+          <article class="office" data-reveal>
+            <div class="office-head"><img src="assets/flag-sa.png" alt="" width="40" height="40" loading="lazy" /><h3 data-i18n="off.sa">Saudi Arabia</h3></div>
+            <p class="office-addr">
+              <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span><b data-i18n="off.sa.jed">Jeddah:</b> <span data-i18n="off.sa.jedAddr">Hira Street, at King Abdulaziz Road</span><br /><b data-i18n="off.sa.ruh">Riyadh:</b> <span data-i18n="off.sa.ruhAddr">King Abdullah Road, Ishbiliyah</span></span>
+            </p>
+            <ul class="office-contact">
+              <li><a href="tel:+966565191505"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><bdi dir="ltr">+966 56 519 1505</bdi></a></li>
+              <li><a href="mailto:info@ecotech-efad.com"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><bdi dir="ltr">info@ecotech-efad.com</bdi></a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Contact ===================== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy" data-reveal>
+          <span class="eyebrow eyebrow--light" data-i18n="ct.eyebrow">Let the transformation begin</span>
+          <h2 class="h2" data-i18n-html="ct.title">Get a <em>personalised demo</em></h2>
+          <p class="lead" data-i18n="ct.lead">Tell us a little about your business and we’ll show you how our ERP systems can transform it.</p>
+          <ul class="ticks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ct.t1">Advice on SAP, Odoo or EcoPro</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ct.t2">A demo built around your business</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="ct.t3">Teams in Egypt, Kuwait and Saudi Arabia</span></li>
+          </ul>
+        </div>
+
+        <form class="form" data-form novalidate data-reveal>
+          <div class="field">
+            <label for="f-name" data-i18n="f.name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="f-company" data-i18n="f.company">Company</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="f-email" data-i18n="f.email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="f-phone" data-i18n="f.phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" />
+          </div>
+          <div class="field field--full">
+            <label for="f-interest" data-i18n="f.interest">Interested in</label>
+            <select id="f-interest" name="interest">
+              <option value="Not sure yet" data-i18n="f.opt.unsure">Not sure yet</option>
+              <option value="SAP">SAP</option>
+              <option value="Odoo">Odoo</option>
+              <option value="EcoPro">EcoPro</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="f-msg" data-i18n="f.msg">Message</label>
+            <textarea id="f-msg" name="message" rows="4" required placeholder="Tell us about your business and what you need." data-i18n-ph="f.msgPh"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            <span data-i18n="f.send">Send request</span>
+            <svg class="ico flip" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo-white.svg" alt="EcoTech" width="150" height="35" loading="lazy" />
+          <p data-i18n="ft.tag">Your ERP partner in digital transformation.</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/company/eco-tech-ecosystem-technologies-co-w-l-l/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a href="https://www.instagram.com/ecotech.kuwait" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ft.solutions">Solutions</h4>
+          <a href="https://sap.ecotech-mena.com/" target="_blank" rel="noopener">SAP</a>
+          <a href="https://odoo.ecotech-mena.com/" target="_blank" rel="noopener">Odoo</a>
+          <a href="https://ecopro.ecotech-mena.com/" target="_blank" rel="noopener">EcoPro</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="ft.company">Company</h4>
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#about" data-i18n="nav.about">About us</a>
+          <a href="#offices" data-i18n="nav.offices">Offices</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> <span data-i18n="ft.rights">EcoTech. All rights reserved.</span></p>
+        <button class="lang-toggle lang-toggle--plain" type="button" data-lang-toggle>
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span data-i18n="lang.switch" lang="ar">العربية</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
   <script src="js/i18n.js"></script>
-  <script src="js/catalogue.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
