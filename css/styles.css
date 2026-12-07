@@ -215,6 +215,10 @@ html[lang="ar"] .facts small { text-transform: none; letter-spacing: 0; font-siz
 .platforms li { display: grid; gap: 2px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-inline-start: 3px solid var(--c); }
 .platforms strong { font-family: var(--font); }
 .platforms span { font-size: 14px; color: rgba(255, 255, 255, 0.66); }
+.industries { margin-top: 32px; }
+.industries h3 { font-size: 1rem; color: rgba(255, 255, 255, 0.7); font-weight: 600; margin-bottom: 14px; }
+.industries ul { display: flex; flex-wrap: wrap; gap: 10px; }
+.industries li { padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.88); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); }
 
 /* =========================================================
    Experience
