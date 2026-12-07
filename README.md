@@ -1,10 +1,10 @@
-# EcoTech — website
+# Mohamed Morshed — profile site
 
-A short, bilingual (English / Arabic, with full RTL) one-page site for EcoTech, built with plain HTML, CSS and JavaScript. There is no build step and no external script library.
+A one-page personal profile site (English / Arabic, with full RTL) built with plain HTML, CSS and JavaScript. There is no build step.
 
 ## Sections
 
-Hero · Solutions (SAP, Odoo, EcoPro) · Services · About us · Offices · Contact
+Hero · About · Services · Experience (with certifications and skills) · Contact
 
 ## Files
 
@@ -12,11 +12,21 @@ Hero · Solutions (SAP, Odoo, EcoPro) · Services · About us · Offices · Cont
 | --- | --- |
 | `index.html` | Page markup, with the English copy |
 | `css/styles.css` | All styles |
-| `js/main.js` | Language switching, mobile menu, scroll reveals, contact form |
-| `js/i18n.js` | Arabic translations, plus English strings used only by JavaScript |
-| `assets/` | EcoTech logo and mark, product images, partner badges, team photo, flags |
+| `js/main.js` | Language switching, scroll reveals, active nav link |
+| `js/i18n.js` | Arabic translations |
+| `assets/favicon.svg` | Site icon |
 
-The logo, product images, partner badges, team photo and flags come from ecotech-mena.com, used at EcoTech's request.
+## Still to add from his LinkedIn profile
+
+Every element with the `ph` class is a placeholder, shown as a dashed yellow box:
+
+- Job title, photo (`assets/photo.jpg`, then replace the `.portrait` placeholder), short bio
+- Location, years of experience, languages
+- Experience entries (role, company, dates, one line each)
+- Certifications and skills
+- Email and WhatsApp links in the contact section
+
+When everything is filled in, remove the `.draft-bar` element and the `noindex` meta tag in `index.html`.
 
 ## Preview locally
 
@@ -27,9 +37,3 @@ npx serve .
 ```
 
 Add `?lang=ar` to the URL to see the Arabic version.
-
-## Before launch
-
-- Remove `<meta name="robots" content="noindex, nofollow" />` from `index.html` so search engines can list the site.
-- Confirm the office details. ecotech-mena.com shows different Egypt and Kuwait addresses, phone numbers and emails on its English and Arabic pages; this site uses the English page's details.
-- The contact form opens the visitor's email app addressed to `info@ecotech-mena.com` (set in `js/main.js`). Confirm that address, or connect a form service so messages are sent directly.
