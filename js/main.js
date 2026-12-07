@@ -12,29 +12,46 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } },
   };
 
-  /* ---------- Language (EN / AR with RTL) ---------- */
-  let lang = new URLSearchParams(location.search).get("lang") || store.get("mm-lang") || "en";
+  /* ---------- Language (EN / AR with RTL), switched in place ---------- */
+  const AR = (window.I18N && window.I18N.ar) || {};
+  const params = new URLSearchParams(location.search);
+  let lang = params.get("lang") || store.get("mm-lang") || "en";
   if (lang !== "ar") lang = "en";
-  const dict = (window.I18N && window.I18N[lang]) || {};
 
-  if (lang === "ar") {
-    html.lang = "ar";
-    html.dir = "rtl";
-    if (dict["meta.title"]) document.title = dict["meta.title"];
-    $$("[data-i18n]").forEach((el) => { const v = dict[el.dataset.i18n]; if (v != null) el.textContent = v; });
-    $$("[data-i18n-html]").forEach((el) => { const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
-    $$("[data-i18n-aria]").forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v != null) el.setAttribute("aria-label", v); });
-    $$("[data-i18n-alt]").forEach((el) => { const v = dict[el.dataset.i18nAlt]; if (v != null) el.setAttribute("alt", v); });
-    $$("[data-i18n-content]").forEach((el) => { const v = dict[el.dataset.i18nContent]; if (v != null) el.setAttribute("content", v); });
-    $$("[data-lang-toggle] [data-i18n='lang.switch']").forEach((el) => el.setAttribute("lang", "en"));
-  }
+  // Keep the English copy from the HTML so the page can switch back without reloading.
+  const slots = [
+    ["data-i18n", (el) => el.textContent, (el, v) => { el.textContent = v; }],
+    ["data-i18n-html", (el) => el.innerHTML, (el, v) => { el.innerHTML = v; }],
+    ["data-i18n-aria", (el) => el.getAttribute("aria-label"), (el, v) => el.setAttribute("aria-label", v)],
+    ["data-i18n-alt", (el) => el.getAttribute("alt"), (el, v) => el.setAttribute("alt", v)],
+    ["data-i18n-content", (el) => el.getAttribute("content"), (el, v) => el.setAttribute("content", v)],
+  ].map(([attr, get, set]) => ({ set, items: $$(`[${attr}]`).map((el) => ({ el, key: el.getAttribute(attr), en: get(el) })) }));
+  const enTitle = document.title;
+
+  const applyLang = (l) => {
+    lang = l;
+    html.lang = l;
+    html.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = l === "ar" && AR["meta.title"] ? AR["meta.title"] : enTitle;
+    slots.forEach(({ set, items }) => items.forEach(({ el, key, en }) => {
+      const v = l === "ar" && AR[key] != null ? AR[key] : en;
+      if (v != null) set(el, v);
+    }));
+    $$("[data-lang-toggle] [data-i18n='lang.switch']").forEach((el) => el.setAttribute("lang", l === "ar" ? "en" : "ar"));
+  };
+  if (lang === "ar") applyLang("ar");
 
   $$("[data-lang-toggle]").forEach((b) => b.addEventListener("click", () => {
     const next = lang === "ar" ? "en" : "ar";
+    applyLang(next);
     store.set("mm-lang", next);
-    const url = new URL(location.href);
-    url.searchParams.set("lang", next);
-    location.href = url.toString();
+    if (params.has("lang")) {
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set("lang", next);
+        history.replaceState(null, "", url);
+      } catch (e) { /* ignore */ }
+    }
   }));
 
   /* ---------- Scroll reveals + active nav link ---------- */
