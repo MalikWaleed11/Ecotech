@@ -305,6 +305,10 @@ html.js .catalogue.is-in .cat-across:hover { transform: translateY(-2px); transi
 .contact .eyebrow::before { display: none; }
 .contact .lead { color: rgba(255, 255, 255, 0.7); margin-inline: auto; }
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px; }
+.contact-link { margin-top: 20px; font-size: 15px; color: rgba(255, 255, 255, 0.7); overflow-wrap: anywhere; }
+.contact-link a { font-weight: 600; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; user-select: all; -webkit-user-select: all; }
+.contact-link a:hover { color: #fff; }
+@media (max-width: 600px) { .contact-link { font-size: 14px; } .contact-link span { display: block; margin-bottom: 4px; } }
 
 .footer { background: #020714; color: rgba(255, 255, 255, 0.7); padding-block: 26px; font-size: 14px; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
