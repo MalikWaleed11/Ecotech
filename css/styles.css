@@ -113,6 +113,18 @@ a.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
 .lang-toggle span:lang(ar) { font-family: var(--font-ar); }
 .lang-toggle span:lang(en) { font-family: var(--font); }
 .lang-toggle--plain { border: 0; padding: 0; color: rgba(255, 255, 255, 0.7); }
+
+/* Menu button: shown on tablets and phones, where the menu folds into a dropdown */
+.menu-btn {
+  display: none; width: 44px; height: 44px; flex: none; border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2); place-items: center; align-content: center; gap: 5px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.menu-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.45); }
+.menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.3s var(--ease), opacity 0.2s; }
+.header.is-open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.header.is-open .menu-btn span:nth-child(2) { opacity: 0; }
+.header.is-open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .lang-toggle--plain:hover { background: none; color: #fff; }
 
 /* =========================================================
@@ -307,7 +319,20 @@ html.js .catalogue.is-in .cat-across:hover { transform: translateY(-2px); transi
   .cards, .platforms ul { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
-  .nav { display: none; }
+  .menu-btn { display: grid; }
+  .nav {
+    position: absolute; top: 100%; inset-inline: 0; margin: 0;
+    flex-direction: column; gap: 0; padding: 6px var(--pad) 14px;
+    background: var(--navy); border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 30px 40px -24px rgba(0, 0, 0, 0.7);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  }
+  .header.is-open .nav { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s; }
+  .nav-link { padding: 14px 2px; font-size: 17px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .nav-link:last-child { border-bottom: 0; }
+  .nav-link::after { display: none; }
+  .nav-link.is-active { color: var(--cyan); }
   .header-actions { margin-inline-start: auto; }
   .hero-inner, .about-grid, .exp-grid { grid-template-columns: 1fr; }
   .hero-photo { width: min(300px, 72%); margin-top: 8px; order: -1; }

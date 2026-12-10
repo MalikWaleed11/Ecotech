@@ -8,6 +8,7 @@ window.I18N = {
     "name": "محمد مرشد",
     "lang.switch": "English",
     "nav.label": "القائمة الرئيسية",
+    "nav.menu": "القائمة",
     "nav.about": "نبذة",
     "nav.services": "الخدمات",
     "nav.experience": "الخبرات",

@@ -78,6 +78,24 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
+  /* ---------- Menu button (tablets and phones) ---------- */
+  const header = $("[data-header]");
+  const menuBtn = $("[data-menu-toggle]");
+  if (header && menuBtn) {
+    const isOpen = () => header.classList.contains("is-open");
+    const setMenu = (open) => {
+      header.classList.toggle("is-open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+    };
+    menuBtn.addEventListener("click", () => setMenu(!isOpen()));
+    $$(".nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("click", (e) => { if (isOpen() && !header.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { setMenu(false); menuBtn.focus(); } });
+    const wide = matchMedia("(min-width: 901px)");
+    const onWide = () => { if (wide.matches) setMenu(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);
+  }
+
   /* ---------- Footer year ---------- */
   const year = $("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
