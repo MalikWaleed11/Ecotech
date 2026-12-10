@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service catalogue — Mohamed Morshed · EcoTech</title>
+<meta name="claude:search" content="An interactive service catalogue for an ERP and digital transformation consultancy, laid out as an org chart: the company at the top, six stages as branches and each service or product as a leaf. Clicking any item opens a side panel with its details, sample diagrams and dashboards. Navy and bright blue, like a company brochure or service map.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Every service Mohamed Morshed offers through EcoTech, from business discovery and process re-engineering to ERP platforms and AI.">
+<meta name="theme-color" content="#0B1F44">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: confident, executive, brand-led; a catalogue shown to a group CEO.
+   IDEA: an org chart of the offer: EcoTech at the root, stages as branches, services as leaves.
+   PICTURE: the hierarchy tree itself; every node opens its detail panel.
+   COLOUR and TYPE: EcoTech blue #0065FF, deep navy #0B1F44, white; Poppins headings, Inter text.
+   LAYOUT: logo bar, one full slide, light staged motion, detail panel from the right. */
+:root{color-scheme:light;--blue:#0065FF;--blue-d:#0052CC;--navy:#0B1F44;--navy2:#15365D;--ice:#EEF4FF;--bg:#F5F8FD;--ink:#0E1A2E;--soft:#4A5872;--line:#D5DFEE}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Poppins,Arial,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #FFB020;outline-offset:2px}
+.bar{position:sticky;top:0;height:76px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 max(3vw,16px);z-index:20}
+.bar img{height:30px;width:auto;display:block}
+.bar .ttl{color:#fff;font:700 24px/1 Poppins,Arial;letter-spacing:.3px}
+.slide{padding:clamp(24px,4vh,44px) max(5vw,16px) 56px}
+.inner{max-width:1240px;margin:0 auto}
+.kick{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.h{font-size:clamp(30px,3.4vw,46px);font-weight:700;color:var(--navy)}
+.lede{font-size:17px;color:var(--soft);max-width:70ch;margin:12px 0 26px}
+/* tree */
+.root{display:flex;justify-content:center;position:relative;padding-bottom:26px}
+.root div{background:var(--navy);color:#fff;font-family:Poppins;font-weight:700;font-size:20px;padding:12px 28px;border-radius:14px}
+.root::after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:0;height:26px;width:3px;background:repeating-linear-gradient(to bottom,var(--blue) 0 5px,transparent 5px 10px);background-size:3px 10px}
+.tree{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;padding-top:24px;align-items:start}
+.tree::before,.tree::after{content:"";position:absolute;top:0;height:3px;background-size:10px 3px}
+.tree::before{left:10%;right:50%;background-image:repeating-linear-gradient(to left,var(--blue) 0 5px,transparent 5px 10px)}
+.tree::after{left:50%;right:10%;background-image:repeating-linear-gradient(to right,var(--blue) 0 5px,transparent 5px 10px)}
+.br{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.br::before{content:"";position:absolute;top:-24px;left:calc(50% - 1.5px);width:3px;height:16px;background:repeating-linear-gradient(to bottom,var(--blue) 0 5px,transparent 5px 10px);background-size:3px 10px}
+.br::after{content:"";position:absolute;top:-9px;left:calc(50% - 6px);border:6px solid transparent;border-top:8px solid var(--blue);border-bottom:0}
+.bh{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px;text-align:left;font-family:Poppins;font-weight:600;font-size:16px;line-height:1.2;min-height:64px;transition:background .2s,transform .2s}
+.bh:hover{background:var(--blue-d);transform:translateY(-1px)}
+.leaf{background:var(--ice);border:1px solid transparent;border-radius:10px;padding:10px 12px;text-align:left;color:var(--navy);font-weight:500;font-size:14.5px;line-height:1.3;min-height:44px;display:flex;justify-content:space-between;gap:8px;align-items:center;transition:border-color .2s,background .2s,transform .2s}
+.leaf:hover{border-color:var(--blue);background:#fff;transform:translateX(2px)}
+.leaf::after{content:"›";color:var(--blue);font-size:20px;line-height:1}
+.leaf.own{background:#0B1F44;color:#fff}.leaf.own::after{color:#9EC2FF}
+.band{margin-top:14px;background:var(--navy);border-radius:16px;padding:14px;display:grid;grid-template-columns:220px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.band .bh{background:transparent;border:1px solid rgba(255,255,255,.35)}
+.band .bh:hover{background:rgba(255,255,255,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;min-height:38px;transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+/* motion: staged arrival */
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drop{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.anim{animation:up .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes flowD{from{background-position:0 0}to{background-position:0 10px}}
+@keyframes flowR{from{background-position:0 0}to{background-position:10px 0}}
+@keyframes flowL{from{background-position:0 0}to{background-position:-10px 0}}
+@keyframes nudge{50%{transform:translateY(3px)}}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(11,31,68,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:#fff;z-index:31;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s;display:flex;flex-direction:column;visibility:hidden}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible;box-shadow:-20px 0 60px rgba(11,31,68,.25)}
+.dtop{background:var(--blue);color:#fff;padding:20px 24px 24px}
+.dnav{display:flex;justify-content:space-between;margin-bottom:14px}
+.dnav button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600}
+.dnav button:hover{background:rgba(255,255,255,.25)}
+.dnav button[hidden]{display:none}
+.dtag{font-size:14px;color:#DCE8FF;font-weight:600}
+.dtop h2{font-size:30px;margin-top:6px}
+.dbody{padding:22px 24px 40px;overflow-y:auto}
+.dbody>*{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.dbody>*:nth-child(2){animation-delay:60ms}.dbody>*:nth-child(3){animation-delay:120ms}.dbody>*:nth-child(4){animation-delay:180ms}.dbody>*:nth-child(5){animation-delay:240ms}.dbody>*:nth-child(n+6){animation-delay:300ms}
+.dbody p.tagline{font:600 20px/1.3 Poppins,Arial;color:var(--navy);margin:0 0 10px}
+.dbody p.sum{font-size:17px;margin:0 0 18px}
+.dbody h4{font-size:15px;color:var(--blue);margin:22px 0 10px}
+.dbody ul{margin:0;padding-left:20px}.dbody li{margin:6px 0}
+.dbody .best{background:var(--ice);border-radius:12px;padding:14px 16px;margin-top:20px}
+.acts{display:grid;gap:8px}
+.acts .leaf{background:var(--ice)}
+.outs{display:flex;flex-wrap:wrap;gap:8px}
+.outs span{background:var(--navy);color:#fff;border-radius:10px;padding:8px 14px;font-size:14.5px;font-weight:500}
+.drawer.wide{width:min(940px,100%)}
+.sample{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.sample h4{margin-top:0}
+.note{font-size:13px;color:var(--soft);margin:6px 0 10px}
+.fig{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fig svg{display:block;width:100%;min-width:820px;height:auto}
+.sw .st{opacity:0;animation:up .45s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*140ms + 200ms)}
+.sw .ar{opacity:0;animation:fade .4s ease forwards;animation-delay:calc(var(--i)*140ms + 300ms)}
+@keyframes fade{to{opacity:1}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.raci{width:100%;border-collapse:separate;border-spacing:4px;font-size:14px;min-width:640px}
+.raci th{font:600 13px Poppins,Arial;color:var(--navy);text-align:center;padding:6px 4px}
+.raci th:first-child{text-align:left}
+.raci td{text-align:center;border-radius:8px;padding:9px 4px;font-weight:700}
+.raci td:first-child{text-align:left;font-weight:500;color:var(--ink);background:var(--ice);padding:9px 12px}
+.raci tr{animation:up .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+.cA{background:#0B1F44;color:#fff}.cR{background:#0065FF;color:#fff}.cC{background:#CFE0FF;color:#0B1F44}.cI{background:#EEF2F8;color:#4A5872}.cX{background:transparent;color:#B0BCCF}
+@media(prefers-reduced-motion:reduce){.sw .st,.sw .ar{opacity:1}}
+.leaf.lg{background:#fff;border:1px solid var(--line);min-height:64px;justify-content:flex-start;gap:12px;padding:10px 14px}
+.leaf.lg:hover{border-color:var(--blue)}
+.leaf.lg img{height:30px;width:auto;max-width:150px;object-fit:contain;display:block}
+.leaf.lg img.tall{height:34px}
+.leaf.lg .lsap{height:30px;width:60px;display:block}
+.leaf.lg .pn{font:600 14px Poppins,Arial;color:var(--navy)}
+.leaf.lg::after{margin-left:auto}
+.leaf.lg.has-b{border:2px solid var(--navy);flex-wrap:wrap;row-gap:6px}
+.leaf.lg .own-b{order:3;flex-basis:100%;font-size:12px;font-weight:600;color:var(--blue)}
+@keyframes pulse{50%{opacity:.35}}
+.fb .bone{opacity:0;animation:fade .5s ease forwards;animation-delay:calc(var(--i)*150ms + 200ms)}
+.calls{display:grid;gap:8px;margin-top:12px}
+.call{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.call b{flex:none;width:24px;height:24px;border-radius:50%;background:#E8590C;color:#fff;display:grid;place-items:center;font-size:12.5px}
+.call b.rw{background:#fff;border:2px dashed #E8590C;color:#E8590C}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.slogan{font:600 10.5px/1 Poppins,Arial;letter-spacing:2.2px;color:#9EC2FF;perspective:400px;white-space:nowrap}
+.slogan span{display:inline-block;transform-origin:50% 50% -4px;backface-visibility:hidden}
+.slogan.go span{animation:flip .5s ease both;animation-delay:calc(var(--i) * 25ms + 300ms)}
+@keyframes flip{from{transform:translateY(3px);opacity:0}to{transform:none;opacity:1}}
+.outcome{margin-top:18px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;font:600 16px/1.35 Poppins,Arial}
+.outcome span{display:block;font:600 12px Inter,Arial;color:#9EC2FF;margin-bottom:4px}
+.mfig{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.mfig svg{display:block;width:100%;height:auto}
+.mfig .f{opacity:0;animation:up .45s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*120ms + 250ms)}
+@media(prefers-reduced-motion:reduce){.mfig .f{opacity:1}}
+.svct{width:100%;border-collapse:collapse;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.svct th{background:var(--navy);color:#fff;text-align:left;font:600 13.5px Poppins,Arial;padding:10px 14px}
+.svct td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--soft)}
+.svct td:first-child{color:var(--navy);font-weight:600;width:46%}
+.svct tr:nth-child(even) td{background:#F7F9FD}
+.svct tbody tr{animation:up .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*60ms + 150ms)}
+.sn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:11.5px;margin-right:10px;vertical-align:1px}
+.hero{background:linear-gradient(135deg,#0B1F44 0%,#0B3A8C 100%);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:6px}
+.hero .hh{font:800 26px/1.12 Poppins,Arial;letter-spacing:.5px;margin:0 0 12px}
+.hero .hh br+*{color:#9EC2FF}
+.hero .hs{font:600 16px/1.4 Poppins,Arial;color:#9EC2FF;margin:0 0 8px}
+.hero .hb{margin:0;color:#DCE8FF;font-size:15px}
+.ben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bc{border:1px solid var(--line);border-radius:12px;padding:14px;animation:up .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+.bc svg{width:28px;height:28px;display:block;margin-bottom:8px}
+.bc h5{font:600 15px/1.25 Poppins,Arial;color:var(--navy);margin:0 0 4px}
+.bc p{margin:0;font-size:13.5px;color:var(--soft);line-height:1.45}
+.nl{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nl li{counter-increment:n;background:var(--ice);border-radius:10px;padding:10px 12px 10px 44px;position:relative;font-weight:500;color:var(--navy);font-size:14.5px;margin:0}
+.nl li::before{content:counter(n);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:11.5px;display:grid;place-items:center}
+@media(max-width:700px){.ben{grid-template-columns:1fr 1fr}.nl{grid-template-columns:1fr}}
+.dbody .cl{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cl li{margin:0;background:var(--ice);border-radius:10px;padding:10px 12px 10px 42px;position:relative;font-weight:500;color:var(--navy);font-size:14.5px;line-height:1.4;animation:up .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*60ms + 150ms)}
+.cl li::before{content:"";position:absolute;left:12px;top:11px;width:20px;height:20px;border-radius:50%;background:var(--blue)}
+.cl li::after{content:"";position:absolute;left:19px;top:15px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media(max-width:700px){.cl{grid-template-columns:1fr}}
+.lp{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;margin-top:22px;background:var(--blue);color:#fff;text-decoration:none;border-radius:12px;padding:14px 18px;transition:background .2s,transform .2s}
+.lp:hover{background:var(--blue-d);transform:translateY(-2px)}
+.lp span{font:600 16px Poppins,Arial}.lp small{grid-column:1;font-size:13px;color:#DCE8FF}.lp b{grid-column:2;grid-row:1/3;font-size:22px}
+.tree .bh,.band .bh{text-align:center}
+.tree .leaf,.band .leaf{position:relative;justify-content:center;text-align:center;padding-left:28px;padding-right:28px}
+.tree .leaf::after,.band .leaf::after{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}
+.tree .leaf.lg.has-b{justify-content:center}
+.tree .leaf.lg .own-b{text-align:center}
+.closer{margin-top:22px;background:linear-gradient(135deg,#0B1F44 0%,#0B3A8C 100%);color:#fff;border-radius:14px;padding:18px 22px;font:700 18px/1.35 Poppins,Arial}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.kv .bc{border-left:4px solid var(--blue)}
+.dash svg{min-width:760px}
+.dash .gb{transform-box:fill-box;transform-origin:left bottom;animation:gbar .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*50ms + 450ms)}
+
+.dash .gv{transform-box:fill-box;transform-origin:center bottom;animation:gvb .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*50ms + 450ms)}
+@keyframes gvb{from{transform:scale(1,0)}to{transform:none}}
+@keyframes gbar{from{transform:scale(0,1)}to{transform:none}}
+.dash .gf{animation:fade .5s ease both;animation-delay:calc(var(--i)*120ms + 600ms)}
+.dash .dl{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.4s ease forwards .6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.dash .f{opacity:0;animation:up .45s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
+@media(prefers-reduced-motion:reduce){.dash .f{opacity:1}.dash .dl{stroke-dashoffset:0}}
+.iband{margin-top:14px;background:#fff;border:2px solid var(--blue);border-radius:16px;padding:14px;display:grid;grid-template-columns:220px repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.ilab{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;padding:6px}
+.ilab b{font:700 17px/1.2 Poppins,Arial;color:var(--navy)}.ilab span{font-size:13px;color:var(--blue);font-weight:600}.ilab small{font-size:11.5px;color:var(--soft);margin-top:4px}
+.ind{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--ice);border:1px solid transparent;border-radius:12px;padding:14px 8px;color:var(--navy);min-height:96px;transition:background .2s,color .2s,transform .2s}
+.ind svg{width:34px;height:34px;color:var(--blue);transition:color .2s}
+.ind span{font:600 15px Poppins,Arial}
+.ind:hover,.ind:focus-visible{background:var(--blue);color:#fff;transform:translateY(-2px)}.ind:hover svg,.ind:focus-visible svg{color:#fff}
+.lens .tree .leaf,.lens .band .leaf{opacity:.3;transition:opacity .2s,box-shadow .2s}
+.lens .tree .leaf.hit,.lens .band .leaf.hit{opacity:1;box-shadow:0 0 0 2px var(--blue)}
+.path{display:grid;gap:10px}
+.ps{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:start;animation:up .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*80ms + 200ms)}
+.pst{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 12px;font:600 13px/1.25 Poppins,Arial;text-align:left;min-height:40px}
+.pst:hover{background:var(--blue)}
+.tree .leaf.star{background:#E3F7FD;border:2px solid #00A6D6;color:#03435A;font-weight:600;animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.tree .leaf.star::after{color:#0096C7}
+.tree .leaf.star:hover{background:#fff;border-color:#0096C7}
+.leaf sup{color:#0096C7;font-size:18px;font-weight:800;line-height:0;margin-left:2px;vertical-align:-2px}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(0,166,214,.25)}}
+.starnote{margin:14px 0 0;font-size:14.5px;color:var(--soft)}
+.starnote span{color:#0096C7;font-weight:800;font-size:18px;vertical-align:-3px;margin-right:4px}
+.sop{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;font-size:13.5px}
+.sop-h{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);color:#fff;padding:14px 18px}
+.sop-h span{display:block;font-size:12px;color:#9EC2FF;font-weight:600;letter-spacing:.5px}
+.sop-h b{font:700 18px/1.25 Poppins,Arial}
+.sop-brand{font-size:12px;color:#B9C8E4;white-space:nowrap}
+.sop-meta{width:100%;border-collapse:collapse;background:var(--ice)}
+.sop-meta td{padding:7px 18px;font-size:13px;color:var(--navy)}
+.sop-meta td:nth-child(odd){color:var(--soft);width:18%}
+.sop-s{padding:12px 18px;border-top:1px solid var(--line);animation:up .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*110ms + 200ms)}
+.sop-s h5{font:600 14.5px Poppins,Arial;color:var(--blue);margin:0 0 6px}
+.sop-s p{margin:0;color:var(--ink)}
+.sop-t{width:100%;border-collapse:collapse}
+.sop-t th{background:#F2F5FA;text-align:left;font:600 12.5px Poppins,Arial;color:var(--navy);padding:7px 8px}
+.sop-t td{padding:7px 8px;border-top:1px solid #E8EDF5;vertical-align:top;color:var(--ink)}
+.sop-t td:first-child{color:var(--blue);font-weight:700;width:24px}
+.sop-t td:last-child{white-space:nowrap;color:var(--navy)}
+.sop-g{display:grid;grid-template-columns:1fr 1fr}
+.sop-g .sop-s:first-child{border-right:1px solid var(--line)}
+.sop-g .sop-t td:first-child{color:var(--ink);font-weight:500;width:auto}
+.sop-g .sop-t td:last-child{white-space:normal}
+.dbody .sop-c{margin:0;padding-left:18px}.sop-c li{margin:4px 0}
+.sop-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sop-k div{background:var(--ice);border-radius:10px;padding:10px 12px}
+.sop-k span{display:block;font-size:12px;color:var(--soft)}.sop-k b{font:700 15px Poppins,Arial;color:var(--navy)}
+@media(max-width:700px){.sop-g,.sop-k{grid-template-columns:1fr}.sop-g .sop-s:first-child{border-right:0}}
+.leaf .gsh{position:absolute;left:8px;top:8px;width:18px;height:18px}
+.leaf.gov{position:relative;padding-left:34px}
+.acts .leaf.gov .gsh{top:50%;transform:translateY(-50%);left:10px}
+.legendrow{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:14px}
+.legendrow p{margin:0}
+.govnote{font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.gsh-l{width:18px;height:18px;flex:none}
+.gband{margin-top:14px;background:#fff;border:2px solid var(--navy);border-radius:16px;padding:14px;display:grid;grid-template-columns:220px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.glab{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;padding:6px}
+.gsh-b{width:34px;height:34px;margin-bottom:4px}
+.glab b{font:700 17px/1.2 Poppins,Arial;color:var(--navy)}.glab span{font-size:13px;color:var(--blue);font-weight:600}
+.gp{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:16px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px;transition:background .2s,transform .2s}
+.gp:hover{background:var(--blue);transform:translateY(-2px)}
+.gp b{font:700 17px Poppins,Arial}.gp span{font-size:13.5px;color:#DCE8FF;line-height:1.35}.gp small{font-size:12.5px;color:#9EC2FF;font-weight:600}
+.govmsg{background:var(--ice);border-left:4px solid var(--navy);border-radius:8px;padding:12px 14px;font-size:15px;color:var(--navy);font-weight:500}
+.govflag{display:flex;gap:10px;align-items:flex-start;background:var(--ice);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px;color:var(--navy)}
+.govflag svg{width:22px;height:22px;flex:none;margin-top:1px}
+@media(max-width:1000px){.gband{grid-template-columns:1fr}}
+@media(max-width:1000px){.iband{grid-template-columns:repeat(3,minmax(0,1fr))}.ilab{grid-column:1/-1}}
+@media(max-width:600px){.iband{grid-template-columns:1fr 1fr}.ps{grid-template-columns:1fr}}
+@media(max-width:1000px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.tree::before,.tree::after,.br::before,.br::after,.root::after{display:none}.root{padding-bottom:0}.band{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.tree,.band{grid-template-columns:1fr}.bar .ttl{display:none}}
+.me{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(158,194,255,.6)}
+.me small{display:block;font-size:12px;font-weight:600;color:#9EC2FF;transition:color .2s}
+.me b{display:block;font:600 15px/1.25 Poppins,Arial}
+.me:hover small{color:#fff}
+.bar .brand{align-items:flex-end}
+.cta{margin-top:28px;background:linear-gradient(135deg,#0B1F44 0%,#0B3A8C 100%);color:#fff;border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
+.cta h2{font-size:22px;font-weight:700}
+.cta p{margin:6px 0 0;color:#DCE8FF;max-width:60ch}
+.cta-b{display:flex;flex-wrap:wrap;gap:10px}
+.cta-b a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font:600 15px Poppins,Arial;text-decoration:none;transition:background .2s}
+.cta-p{background:var(--blue);color:#fff}.cta-p:hover{background:var(--blue-d)}
+.cta-s{color:#fff;border:1px solid rgba(255,255,255,.35)}.cta-s:hover{background:rgba(255,255,255,.1)}
+@media(max-width:600px){.bar .slogan{display:none}.bar .brand img{height:24px}.cta{padding:20px}.cta-b,.cta-b a{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="me" href="index.html"><img src="assets/photo.webp" alt="" width="36" height="36"><span><small>← Back to profile</small><b>Mohamed Morshed</b></span></a><div class="brand"><img src="assets/logos/ecotech.png" alt="EcoTech"><div class="slogan" id="slogan" aria-label="Let the transformation begin"></div></div></header>
+
+<main class="slide"><div class="inner">
+<div class="kick anim" style="--i:0">Service catalogue</div>
+<h1 class="h anim" style="--i:1">Everything we offer, in one structure</h1>
+<p class="lede anim" style="--i:2">Every service and product sits under a stage of our value chain. Open a stage for its overview, or a service or product for its details.</p>
+<div class="root anim" style="--i:3"><div>EcoTech</div></div>
+<div class="tree" id="tree"></div>
+<div class="legendrow anim" style="--i:11"><p class="starnote"><span>*</span> EcoTech differentiator: specialist process services that most ERP vendors do not offer.</p><p class="govnote"><svg class="gsh-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 4.9-3.4 8.5-8 9.8-4.6-1.3-8-4.9-8-9.8V5.5z" fill="#0B1F44"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Governance service: builds ownership, controls and trusted data.</p></div>
+<div class="band anim" id="band" style="--i:12"></div>
+<div class="gband anim" id="gband" style="--i:13"></div>
+<div class="iband anim" id="iband" style="--i:14"></div>
+<section class="cta anim" style="--i:15"><div><h2>Interested in one of these services?</h2><p>I’m always open to meaningful conversations with CEOs, business owners and senior executives.</p></div><div class="cta-b"><a class="cta-p" href="https://www.linkedin.com/in/mohamed-morshed-b5bb5250" target="_blank" rel="noopener">Message me on LinkedIn ↗</a><a class="cta-s" href="index.html">Back to profile</a></div></section>
+</div></main>
+
+<div id="dw"><div class="scrim" id="scrim"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+<div class="dtop"><div class="dnav"><button id="back" hidden>← Back</button><button id="close" aria-label="Close details">Close ✕</button></div>
+<div class="dtag" id="dtag"></div><h2 id="dtitle"></h2></div>
+<div class="dbody" id="dbody"></div>
+</aside></div>
+
+<script>
+{
+const SH='<svg class="gsh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 4.9-3.4 8.5-8 9.8-4.6-1.3-8-4.9-8-9.8V5.5z" fill="#0B1F44"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sl=document.getElementById('slogan');
+sl.innerHTML=[...'LET THE TRANSFORMATION BEGIN'].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('');
+const flipS=()=>{sl.classList.remove('go');void sl.offsetWidth;sl.classList.add('go');};
+flipS();
+const B={
+discovery:{name:'Business Discovery',tag:'Value chain · Stage 1',sum:'Reality before technology. We start by understanding how the business really runs today, before any technology is chosen.',items:['health','selection']},
+process:{name:'Process Re-Engineering',tag:'Value chain · Stage 2',sum:'Redesign manual and fragmented workflows to remove obstacles, clarify accountability and improve end-to-end execution.',items:['asis','pain','tobe','raci','controls','auto'],actsLabel:'Example service activities',outs:['As-Is / To-Be process maps','SOP and RACI recommendations','Process improvement roadmap']},
+mdm:{name:'Master Data Management',tag:'Value chain · Stage 3',line:'One Source of Truth. Consistent Data. Better Business Decisions.',sum:'We help organizations establish a unified, governed and reliable data foundation by standardizing, cleansing, controlling and managing critical business information across departments and systems.',items:['m1','m2','m3','m4','m5','watsonx']},
+platforms:{name:'ERP Platforms',tag:'Value chain · Stage 4',line:'Turning Business Processes into Digital Capabilities',sum:'We implement and integrate enterprise business platforms that automate operations, connect business functions, improve visibility and enable data-driven decision-making.',sum2:'Our implementation approach ensures that technology is aligned with business strategy, optimized processes and organizational requirements.',svc:[['ERP Advisory & Selection','Business requirements, platform evaluation and selection'],['ERP Solution Design','Functional architecture and solution blueprint'],['ERP Implementation','Configuration, customization and deployment'],['Data Migration','Data preparation, cleansing and migration'],['System Integration','Integration with existing applications'],['Business Process Automation','Workflow automation and business controls'],['Testing & Quality Assurance','Functional testing and user acceptance testing'],['Training & Change Management','User training and adoption'],['Go-Live & Support','Deployment, stabilization and ongoing support']],items:['sap','d365','odoo','ecopro','maximo']},
+ai:{name:'AI & Data-Driven Decision Enablement',valFig:1,kv:[['Faster, better decisions','Executives act on one trusted view of the business.'],['Anticipate challenges','Forecasts and early warnings before problems hit.'],['Optimized operations','AI finds waste, delays and cost to remove.'],['Better customer experience','Engagement shaped by real customer data.']],tag:'Value chain · Stage 5',line:'Turn Business Data into Intelligence. Turn Intelligence into Action.',sum:'Unlock the full potential of your business data through Artificial Intelligence, advanced analytics and intelligent automation.',paras:['EcoTech helps organizations transform disconnected business information into actionable intelligence, enabling executives to make informed decisions, anticipate business challenges, optimize operational performance and deliver better customer experiences.','By combining enterprise data, Business Intelligence, predictive analytics, AI-powered solutions and intelligent automation, we help businesses move from traditional reporting towards proactive, data-driven operations.','From executive decision-support systems and intelligent forecasting to AI-powered customer engagement and operational optimization, EcoTech enables organizations to build a smarter, more responsive and future-ready business.'],close:'With EcoTech, don’t just understand what happened. Anticipate what comes next and act on it.',items:['watsonx','cognos','powerbi']},
+change:{name:'Change Management & User Adoption',tag:'Runs across every stage',sum:'Facilitating seamless cultural and operational transitions to sustain digital transformation. Systems fail on people and process, not software.',items:['adoption','training','run']}
+};
+const I={
+health:{n:'Operations Health Check',t:'Business Discovery',s:'A short diagnostic of how the business really runs today, before any system is chosen.',g:['Interviews and walkthroughs across sales, operations and finance','A map of manual work, data gaps and overlapping systems','A prioritised roadmap with quick wins and a business case'],b:'Any company planning a new ERP, a replacement, or the rescue of a system that is not delivering.'},
+selection:{n:'ERP Selection & Roadmap',t:'Business Discovery',s:'A neutral recommendation of the right platform for the client’s size, industry and budget.',g:['Requirements and fit-gap across SAP, Dynamics 365, Odoo and EcoPro','Total cost of ownership comparison','A phased implementation roadmap'],b:'Companies choosing or replacing their core system.',r:['sap','d365','odoo','ecopro']},
+asis:{n:'As-Is Process Mapping & Documentation',t:'Process Re-Engineering · Activity 1',s:'Documenting how work really flows today, across teams, handoffs and systems.',g:['Workshops and walkthroughs with process owners and users','Current-state process maps showing handoffs and systems','Baseline of volumes, cycle times and known issues'],r:['pain'],sample:'asis'},
+pain:{star:1,n:'Pain-Point, Bottleneck & Root-Cause Analysis',t:'Process Re-Engineering · Activity 2',s:'Finding where work stalls, repeats or breaks, and why.',g:['Bottlenecks, rework loops and delays identified','Root causes traced behind each symptom','Issues ranked by impact on cost, time and risk'],r:['asis','tobe'],sample:'pain'},
+tobe:{star:1,n:'To-Be Process Design & Workflow Simplification',t:'Process Re-Engineering · Activity 3',s:'A simpler target process with fewer steps, handoffs and duplicate entries.',g:['Redesigned end-to-end workflows','Unneeded steps, approvals and re-keying removed','Target processes ready to configure in the ERP'],r:['raci','controls'],sample:'swim'},
+raci:{gov:1,star:1,n:'Roles, Responsibilities & Process Ownership',t:'Process Re-Engineering · Activity 4',s:'Clear accountability for every step and every decision.',g:['A named owner for each process','RACI matrix per process','Decision rights and escalation paths'],r:['controls','adoption'],sample:'raci'},
+controls:{gov:1,star:1,sample:'sop',n:'Controls, Approvals, SOPs & Service Levels',t:'Process Re-Engineering · Activity 5',s:'The rules that keep the new process running the way it was designed.',g:['Approval limits and control points','Standard operating procedures for each process','Service levels agreed between teams'],r:['raci','auto']},
+auto:{gov:1,n:'Automation Opportunities & Performance Measures',t:'Process Re-Engineering · Activity 6',s:'Where to automate, and how to measure whether the process is improving.',g:['Automation opportunities ranked by value and effort','Process KPIs with targets','Performance tracking after go-live'],r:['cognos','watsonx']},
+m1:{n:'Master Data Assessment & Discovery',t:'Master Data Management · Service 1',s:'Understand the current state of business data.',h:'What we do',g:['Master data maturity assessment','Data source and system identification','Data duplication and inconsistency analysis','Data ownership assessment','Data quality assessment'],o:'Master Data Assessment & Gap Analysis Report',fig:'assess',r:['m2','m3']},
+m2:{gov:1,n:'Master Data Standardization',t:'Master Data Management · Service 2',s:'Establish common data structures across the organization.',h:'What we do',g:['Customer and supplier master data','Product and material master data','Chart of accounts and financial dimensions','Employee and organizational master data','Standardized naming and coding conventions','Data classification and hierarchies'],o:'Standardized Master Data Structure & Data Dictionary',fig:'std',r:['m1','m3']},
+m3:{gov:1,n:'Data Cleansing & Quality Management',t:'Master Data Management · Service 3',s:'Improve the accuracy, completeness and consistency of business information.',h:'What we do',g:['Duplicate record identification and removal','Incomplete data identification','Data validation and verification','Data accuracy and consistency checks','Data enrichment','Data quality rules and monitoring'],o:'Clean, Validated & Reliable Master Data',fig:'clean',r:['m2','m4']},
+m4:{gov:1,n:'Data Governance & Ownership',t:'Master Data Management · Service 4',s:'Establish accountability for business data.',h:'What we do',g:['Data governance framework','Data ownership and stewardship','Data approval workflows','Data access and authorization policies','Data governance policies and procedures','Data lifecycle management'],o:'Data Governance Framework & Accountability Model',fig:'gov',r:['m3','m5','watsonx']},
+m5:{n:'Master Data Integration & Synchronization',t:'Master Data Management · Service 5',s:'Establish consistency across business applications.',h:'What we do',g:['ERP master data alignment','Cross-system data synchronization','Data migration and consolidation','Integration between business applications','Centralized master data architecture','Data integration rules'],o:'Integrated & Consistent Business Data Across Systems',fig:'sync',r:['m4','sap','ecopro']},
+watsonx:{gov:1,n:'IBM watsonx',t:'IBM partner product · Data and AI',s:'IBM’s AI and data platform, used to govern data and run AI on the client’s own information.',wide:1,hero:{h:['PUT AI TO WORK.','ON YOUR OWN DATA.'],sub:'Build trusted, enterprise-grade AI with IBM watsonx.',body:'From governed data to AI assistants and forecasting models, EcoTech helps you deploy AI that is accurate, explainable and built on your business data.'},benH:'Why IBM watsonx',ben:[['ai','Generative AI & Assistants','AI assistants that answer, draft and act on business information.'],['chart','Forecasting & Prediction','Models that predict demand, sales and risk.'],['flow','Process Automation','AI agents that take over repetitive tasks and workflows.'],['link','Unified Data Foundation','Data from every system brought into one governed store.'],['shield','AI Governance','Every AI model tracked, explained and controlled for trust and compliance.'],['cloud','Hybrid Deployment','Runs on cloud or on-premises to meet data residency needs.']],h:'Expected client outcomes',chk:1,g:['Faster answers from business data','More accurate demand and sales forecasts','Less manual work through AI automation','Earlier warning of risks and exceptions','Trusted, explainable and governed AI','Better customer service through AI assistants','Higher employee productivity','Data kept secure and compliant','A scalable AI foundation for future use cases'],b:'Organisations ready to use AI on governed enterprise data.',r:['cognos','m4']},
+sap:{url:'https://ecotech-mena.com/sap/',urlL:'Explore EcoTech SAP solutions',n:'SAP S/4HANA Cloud',t:'Partner ERP · Enterprise and mid-market',wide:1,hero:{h:['RISE ABOVE LEGACY ERP.','GROW WITH SAP.'],sub:'Modernize your business with SAP S/4HANA Cloud Public Edition.',body:'From process redesign to cloud ERP implementation, EcoTech helps you adopt a standardized, intelligent and scalable business platform.'},
+ben:[['bolt','Accelerated Implementation','Preconfigured industry best practices and a guided implementation approach.'],['cloud','Cloud-Based ERP','SAP-managed infrastructure and system operations.'],['flow','Standardized Processes','Integrated, end-to-end business processes.'],['chart','Real-Time Insights','Better visibility and informed business decisions.'],['ai','Embedded AI & Innovation','Modern AI capabilities and continuous product innovation.'],['trend','Scalability','A flexible foundation to support business growth.']],
+h:'Our SAP services',num:1,g:['SAP S/4HANA Cloud Public Edition Advisory & Assessment','Fit-to-Standard Business Process Workshops','SAP Cloud ERP Implementation','Financial Management & Controlling','Procurement & Supply Chain Management','Manufacturing & Production Management','Sales & Distribution','Data Migration & System Integration','User Training, Go-Live & Post-Implementation Support'],b:'Mid-market and enterprise companies ready to move from legacy ERP to a standardized cloud platform.',r:['maximo','cognos','m5']},
+d365:{n:'Microsoft Dynamics 365',t:'Partner ERP and CRM · Mid-market',wide:1,hero:{h:['CONNECT YOUR ENTERPRISE.','CONTROL YOUR OPERATIONS.'],sub:'Transform your business with Microsoft Dynamics 365.',body:'From financial management to manufacturing and supply chain excellence, EcoTech connects your enterprise through intelligent, integrated business solutions.'},s:'ERP and CRM that fit naturally into Microsoft 365 and Azure.',h:'Expected client outcomes',chk:1,g:['Unified financial and operational management','Improved financial transparency and cost control','Greater visibility across procurement and supply chain','Optimized inventory and warehouse operations','Improved production planning and resource utilization','Stronger internal controls and financial governance','Faster management reporting and decision-making','Better integration across business applications','A scalable digital platform supporting enterprise growth'],b:'Mid-market companies standardised on Microsoft.'},
+odoo:{url:'https://odoo.ecotech-mena.com/',urlL:'Explore EcoTech Odoo solutions',n:'Odoo',t:'Partner ERP · SMEs',s:'A modular ERP licensed per user and configured to the client’s processes.',wide:1,hero:{h:['ONE PLATFORM.','EVERY BUSINESS APP.'],sub:'Run your growing business on Odoo.',body:'From sales and inventory to accounting and manufacturing, EcoTech configures Odoo around the way your business works, so you start lean and add apps as you grow.'},h:'Expected client outcomes',chk:1,g:['All business functions on one integrated platform','Faster order-to-cash with fewer manual steps','Real-time inventory across warehouses and channels','Accurate, up-to-date accounting and reporting','Lower total cost of ownership than traditional ERP','Apps added module by module as the business grows','Automated workflows and approvals','Integration with e-commerce, payments and marketplaces','Higher user adoption through a simple, modern interface'],b:'SMEs and growing companies that want a licensed, configurable ERP.'},
+ecopro:{url:'https://ecopro.ecotech-mena.com/',urlL:'Explore EcoPro',n:'EcoPro',t:'EcoTech’s own cloud ERP · SMEs and micro companies',s:'A preconfigured cloud ERP, ready to run in weeks on a monthly subscription.',wide:1,hero:{h:['START SMART.','SCALE FAST.'],sub:'Run your business on EcoPro, EcoTech’s cloud ERP.',body:'Preconfigured for SMEs and growing companies, EcoPro brings sales, inventory, accounting, HR and customer conversations into one platform, live in weeks on a simple monthly subscription.'},h:'Expected client outcomes',chk:1,g:['A complete ERP live in weeks, not months','A predictable monthly subscription with no large upfront licence','Sales, inventory, purchasing and accounting in one system','Customer conversations managed through built-in CRM and WhatsApp','Real-time visibility of stock, cash and sales','Less manual work and fewer spreadsheet errors','Ready-made processes based on business best practice','Local support and training from EcoTech','A clear upgrade path as the business grows'],b:'SMEs and micro companies that need a complete ERP fast, without a large upfront licence.',own:1},
+maximo:{n:'IBM Maximo',t:'IBM partner product · Enterprise and mid-market asset management',s:'Enterprise asset management for maintenance, equipment and facilities.',wide:1,hero:{h:['PROTECT YOUR ASSETS.','MAXIMIZE UPTIME.'],sub:'Manage every asset with IBM Maximo.',body:'From preventive maintenance to asset lifecycle planning, EcoTech helps asset-intensive businesses reduce downtime, extend asset life and control maintenance costs.'},benH:'Why IBM Maximo',ben:[['gear','Enterprise Asset Management','One system for every asset, location and maintenance record.'],['ai','Predictive Maintenance','AI and sensor data flag likely failures before they happen.'],['pulse','Asset Health Monitoring','Live condition and health scores for critical assets.'],['phone','Mobile Workforce','Technicians receive, update and close work orders on mobile.'],['link','Works with SAP and Your ERP','Integrates with SAP and other ERPs for finance, procurement and spare parts.'],['shield','Safety & Compliance','Permits, inspections and regulatory compliance tracked in one place.']],h:'Expected client outcomes',chk:1,g:['Reduced unplanned downtime','Longer asset life and better return on assets','Planned preventive and predictive maintenance','Lower maintenance and spare-parts costs','Full asset history and lifecycle cost visibility','Faster work order execution and technician scheduling','Better compliance with safety and regulatory standards','Optimized spare-parts inventory','Maintenance connected to finance and procurement in the ERP'],b:'Enterprise and mid-market companies with critical assets: plants, contractors with heavy equipment, utilities and property operators.'},
+cognos:{dash:'Sample: IBM Cognos executive dashboard',n:'IBM Cognos Analytics',t:'IBM partner product · Analytics',s:'Enterprise reporting and dashboards that combine data from every system.',wide:1,hero:{h:['SEE THE WHOLE BUSINESS.','DECIDE WITH CONFIDENCE.'],sub:'Turn enterprise data into insight with IBM Cognos Analytics.',body:'From board-level dashboards to governed operational reporting, EcoTech brings data from every system into one trusted view of performance.'},benH:'Why IBM Cognos Analytics',ben:[['chart','Enterprise Dashboards','Interactive dashboards for executives and every department.'],['flow','Governed Reporting','Certified reports with one version of the truth.'],['ai','AI-Assisted Insights','Plain-language questions and automatic pattern detection.'],['link','Connects Every Source','Combines data from SAP, other ERPs, databases and spreadsheets.'],['trend','Built-In Forecasting','Time-series forecasting to spot where trends are heading.'],['shield','Security & Control','Role-based access to sensitive data.']],h:'Expected client outcomes',chk:1,g:['One trusted version of business performance','Faster month-end and management reporting','Less time spent building reports in Excel','Real-time visibility of KPIs across departments','Earlier detection of trends and exceptions','Consistent, governed reporting standards','Better decisions at executive and operational level','Less dependence on IT for reports','A scalable analytics platform for enterprise growth'],b:'Companies whose data is spread across several systems.',r:['watsonx']},
+powerbi:{dash:'Sample: Microsoft Power BI sales dashboard',n:'Microsoft Power BI',t:'Microsoft product · Business intelligence',s:'Self-service business intelligence that turns data from every system into interactive dashboards and reports.',wide:1,hero:{h:['YOUR DATA.','EVERYONE’S INSIGHT.'],sub:'Bring self-service analytics to every team with Microsoft Power BI.',body:'From executive scorecards to departmental dashboards, EcoTech connects Power BI to your ERP, CRM and business systems so every team sees the numbers that matter.'},benH:'Why Microsoft Power BI',ben:[['chart','Interactive Dashboards','Visual, drill-down dashboards built in days, not months.'],['phone','Self-Service Reporting','Business users build and explore their own reports.'],['link','Connects to Everything','Connectors to ERP, CRM, Excel and cloud data.'],['ai','AI Insights & Copilot','Plain-language questions answered with instant visuals.'],['cloud','Microsoft 365 Integration','Dashboards shared in Teams, SharePoint and Excel.'],['trend','Real-Time Monitoring','Live dashboards and alerts on key metrics.']],h:'Expected client outcomes',chk:1,g:['Faster access to business insights','Self-service reporting for every department','Less manual reporting in Excel','Real-time KPI monitoring and alerts','One version of the truth across teams','Better collaboration through Microsoft 365','A data-driven culture across the organization','Lower cost of business intelligence','Analytics that scale with the business'],b:'Companies on Microsoft 365 or Dynamics 365 that want fast, self-service reporting.',r:['d365','cognos']},
+adoption:{n:'Change & Adoption Programme',t:'Change Management',s:'Making sure people use the new system the way it was designed.',g:['Stakeholder and impact analysis','Communication plan and change champions','Adoption tracking after go-live'],b:'Every transformation. It runs alongside all other services.'},
+training:{n:'Training & Enablement',t:'Change Management',s:'Role-based training so every user knows their part of the process.',g:['Role-based training plans and materials','Key-user and train-the-trainer programmes','Playbooks for each department'],b:'Go-lives on any platform.'},
+run:{n:'Managed Services',t:'Run and improve',s:'Long-term support that keeps the system running and improving.',g:['Application support with agreed response times','Upgrades, enhancements and new modules','Monthly retainer and licence renewals'],b:'Clients after go-live on any platform.'}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=id=>`<button class="chip" data-item="${id}">${esc(I[id].n)}</button>`;
+const LOGO={sap:`<svg viewBox="0 6 24 12" class="lsap" role="img" aria-label="SAP"><defs><linearGradient id="sapg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00B8F1"/><stop offset="1" stop-color="#1E5FBB"/></linearGradient></defs><path fill="url(#sapg)" d="M0 6.064v11.872h12.13L24 6.064zm3.264 2.208h.005c.863.001 1.915.245 2.676.633l-.82 1.43c-.835-.404-1.255-.442-1.73-.467-.708-.038-1.064.215-1.069.488-.007.332.669.633 1.305.838.964.306 2.19.715 2.377 1.9L7.77 8.437h2.046l2.064 5.576-.007-5.575h2.37c2.257 0 3.318.764 3.318 2.519 0 1.575-1.09 2.514-2.936 2.514h-.763l-.01 2.094-3.588-.003-.25-.908c-.37.122-.787.189-1.23.189-.456 0-.885-.071-1.263-.2l-.358.919-2 .006.09-.462c-.029.025-.057.05-.087.074-.535.43-1.208.629-2.037.644l-.213.002a5.075 5.075 0 0 1-2.581-.675l.73-1.448c.79.467 1.286.572 1.956.558.347-.007.598-.07.761-.239a.557.557 0 0 0 .156-.369c.007-.376-.53-.553-1.185-.756-.531-.164-1.135-.389-1.606-.735-.559-.41-.825-.924-.812-1.65a1.99 1.99 0 0 1 .566-1.377c.519-.537 1.357-.863 2.363-.863zm10.597 1.67v1.904h.521c.694 0 1.247-.23 1.248-.964 0-.709-.554-.94-1.248-.94zm-5.087.767l-.748 2.362c.223.085.481.133.757.133.268 0 .52-.047.742-.126l-.736-2.37z"/></svg>`,d365:'<img class="tall" src="assets/logos/dynamics365.png" alt="Microsoft Dynamics 365">',odoo:'<img src="assets/logos/odoo.png" alt="Odoo">',ecopro:'<img src="assets/logos/ecopro.png" alt="EcoPro">',maximo:'<img src="assets/logos/ibm.png" alt="IBM"><span class="pn">Maximo</span>'};
+const leaf=id=>LOGO[id]?`<button class="leaf lg${id==='ecopro'?' has-b':''}" data-item="${id}" aria-label="${esc(I[id].n)}">${LOGO[id]}${id==='ecopro'?'<span class="own-b">EcoTech’s own product</span>':''}</button>`:`<button class="leaf${I[id].own?' own':''}${I[id].star?' star':''}${I[id].gov?' gov':''}" data-item="${id}">${I[id].gov?SH:''}${I[id].star?`<span>${esc(I[id].n)}<sup aria-hidden="true">*</sup></span>`:esc(I[id].n)}</button>`;
+document.getElementById('tree').innerHTML=['discovery','process','mdm','platforms','ai'].map((k,i)=>`<div class="br anim" style="--i:${5+i}"><button class="bh" data-branch="${k}">${esc(B[k].name)}</button>${B[k].items.map(leaf).join('')}</div>`).join('');
+document.getElementById('band').innerHTML=`<button class="bh" data-branch="change">${esc(B.change.name)}<br><span style="font:500 13px Inter;color:#B9C8E4">Runs across every stage</span></button>`+B.change.items.map(leaf).join('');
+
+
+const SW=()=>{
+ const L=['Customer','Sales','Finance','Warehouse','Logistics'],X0=120,CW=103,LH=84,Y0=36,BW=90,BH=52;
+ const cx=c=>X0+CW*c+CW/2, cy=l=>Y0+LH*l+LH/2;
+ const S=[
+  {l:0,c:0,t:['Places order','web, app or rep']},
+  {l:1,c:1,t:['Order validated,','stock reserved'],a:1},
+  {l:2,c:2,t:['Credit','OK?'],d:1},
+  {l:1,c:2.95,t:['Credit hold,','rep follows up']},
+  {l:3,c:3,t:['Pick, pack','and scan'],a:1},
+  {l:4,c:4,t:['Dispatch with','live tracking'],a:1},
+  {l:2,c:4,t:['Invoice issued','automatically'],a:1},
+  {l:0,c:5,t:['Receives and','signs delivery']},
+  {l:2,c:6,t:['Payment','reconciled'],a:1}
+ ];
+ const box=(s,i)=>{const x=cx(s.c),y=cy(s.l);
+  const shape=s.d?`<polygon points="${x-44},${y} ${x},${y-30} ${x+44},${y} ${x},${y+30}" fill="#fff" stroke="#0B1F44" stroke-width="1.5"/>`
+   :`<rect x="${x-BW/2}" y="${y-BH/2}" width="${BW}" height="${BH}" rx="8" fill="${s.a?'#0065FF':'#fff'}" stroke="${s.a?'#0065FF':'#0B1F44'}" stroke-width="1.5"/>`;
+  const col=s.a?'#fff':'#0B1F44';
+  return `<g class="st" style="--i:${i}">${shape}<text x="${x}" y="${y-3}" text-anchor="middle" font-size="11" font-weight="600" fill="${col}">${esc(s.t[0])}</text><text x="${x}" y="${y+11}" text-anchor="middle" font-size="11" fill="${col}">${esc(s.t[1])}</text></g>`;};
+ const R=s=>cx(s.c)+(s.d?44:BW/2), Lf=s=>cx(s.c)-(s.d?44:BW/2), T=s=>cy(s.l)-(s.d?30:BH/2), Bt=s=>cy(s.l)+(s.d?30:BH/2);
+ const el=(a,b)=>{const xm=(R(a)+Lf(b))/2;return `M${R(a)} ${cy(a.l)}H${xm}V${cy(b.l)}H${Lf(b)}`;};
+ const s=S, A=[
+  [el(s[0],s[1]),1],[el(s[1],s[2]),2],[`M${R(s[2])} ${cy(2)}H${(R(s[2])+Lf(s[4]))/2}V${cy(3)}H${Lf(s[4])}`,3,'yes',R(s[2])+6,cy(2)-6],
+  [`M${cx(2)} ${T(s[2])}V${cy(1)}H${Lf(s[3])}`,3,'no',cx(2)+6,T(s[2])-8],
+  [el(s[4],s[5]),4],[`M${cx(4)} ${T(s[5])}V${Bt(s[6])}`,5],[`M${R(s[5])} ${cy(4)}H${(R(s[5])+Lf(s[7]))/2}V${cy(0)}H${Lf(s[7])}`,6],
+  [el(s[7],s[8]),7]
+ ];
+ const lanes=L.map((n,i)=>`<rect x="0" y="${Y0+LH*i}" width="840" height="${LH}" fill="${i%2?'#F7F9FD':'#fff'}" stroke="#D5DFEE"/><rect x="0" y="${Y0+LH*i}" width="104" height="${LH}" fill="#0B1F44"/><text x="52" y="${Y0+LH*i+LH/2+4}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">${n}</text>`).join('');
+ const arrows=A.map(([d,i,lab,lx,ly])=>`<g class="ar" style="--i:${i}"><path d="${d}" fill="none" stroke="#4A5872" stroke-width="1.4" marker-end="url(#sw-arrow)"/>${lab?`<text x="${lx}" y="${ly}" font-size="10.5" fill="#4A5872">${lab}</text>`:''}</g>`).join('');
+ return `<svg class="sw" viewBox="0 0 840 ${Y0+LH*5+4}" role="img" aria-label="Sample To-Be order fulfilment swimlane" font-family="Inter,Arial"><defs><marker id="sw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5872"/></marker></defs><text x="0" y="22" font-size="13" font-weight="600" fill="#0B1F44" font-family="Poppins,Arial">To-Be order fulfilment: 9 steps, 5 automated in the ERP</text>${lanes}${arrows}${S.map(box).join('')}</svg>`;
+};
+const RACI=()=>{
+ const roles=['Sales','Finance','Warehouse','Logistics','Customer service'];
+ const rows=[['Capture and validate order','A/R','I','I','-','C'],['Credit check and order release','C','A/R','I','-','I'],['Reserve stock','R','-','A','-','I'],['Pick, pack and quality check','-','-','A/R','I','-'],['Dispatch and delivery','I','-','C','A/R','I'],['Issue invoice','I','A/R','-','C','-'],['Customer updates and complaints','C','I','C','C','A/R'],['Collect payment','R','A','-','-','I']];
+ const cls=v=>v==='-'?'cX':v.startsWith('A')?'cA':v==='R'?'cR':v==='C'?'cC':'cI';
+ return `<table class="raci"><thead><tr><th>Activity</th>${roles.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr style="--i:${i}"><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td class="${cls(v)}">${v==='-'?'·':v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+};
+
+const ASIS=(hl=true)=>{
+ const L=['Customer','Sales','Finance','Warehouse','Logistics'],X0=120,CW=103,LH=84,Y0=36,BW=90,BH=52,OR='#E8590C';
+ const cx=c=>X0+CW*c+CW/2, cy=l=>Y0+LH*l+LH/2;
+ const S=[{l:0,c:0,t:['Orders by phone','or WhatsApp']},{l:1,c:1,t:['Re-keys order','into Excel']},{l:3,c:2,t:['Stock checked','by phone'],bn:1},{l:2,c:3,t:['Manual credit','check by email'],bn:2},{l:3,c:4,t:['Picks from','paper list']},{l:4,c:5,t:['Courier booked','by phone']},{l:2,c:6,t:['Invoice typed','at month end'],bn:3}];
+ const R=s=>cx(s.c)+BW/2,Lf=s=>cx(s.c)-BW/2,T=s=>cy(s.l)-BH/2;
+ const el=(a,b)=>{const xm=(R(a)+Lf(b))/2;return `M${R(a)} ${cy(a.l)}H${xm}V${cy(b.l)}H${Lf(b)}`;};
+ const box=(s,i)=>{const x=cx(s.c),y=cy(s.l);return `<g class="st" style="--i:${i}"><rect x="${x-BW/2}" y="${y-BH/2}" width="${BW}" height="${BH}" rx="8" fill="${s.bn&&hl?'#FFF1E8':'#fff'}" stroke="${s.bn&&hl?OR:'#0B1F44'}" stroke-width="${s.bn&&hl?2.5:1.5}"/><text x="${x}" y="${y-3}" text-anchor="middle" font-size="11" font-weight="600" fill="#0B1F44">${esc(s.t[0])}</text><text x="${x}" y="${y+11}" text-anchor="middle" font-size="11" fill="#0B1F44">${esc(s.t[1])}</text>${s.bn&&hl?`<g class="bn"><circle cx="${x-BW/2+2}" cy="${y-BH/2+2}" r="11" fill="${OR}"/><text x="${x-BW/2+2}" y="${y-BH/2+6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">${s.bn}</text></g>`:''}</g>`;};
+ const s=S,A=[[el(s[0],s[1]),1],[el(s[1],s[2]),2],[el(s[2],s[3]),3],[el(s[3],s[4]),4],[el(s[4],s[5]),5],[el(s[5],s[6]),6]];
+ const lanes=L.map((n,i)=>`<rect x="0" y="${Y0+LH*i}" width="840" height="${LH}" fill="${i%2?'#F7F9FD':'#fff'}" stroke="#D5DFEE"/><rect x="0" y="${Y0+LH*i}" width="104" height="${LH}" fill="#0B1F44"/><text x="52" y="${Y0+LH*i+LH/2+4}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#fff">${n}</text>`).join('');
+ const loop=`<g class="ar" style="--i:7"><path d="M${cx(4)} ${T(s[4])}V${cy(1)}H${R(s[1])}" fill="none" stroke="${hl?OR:'#4A5872'}" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#${hl?'as-arrow-o':'as-arrow'})"/><text x="${(R(s[1])+cx(4))/2}" y="${cy(1)-8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${hl?OR:'#4A5872'}">picking errors sent back</text></g>`;
+ return `<svg class="sw" viewBox="0 0 840 ${Y0+LH*5+4}" role="img" aria-label="Sample As-Is order fulfilment swimlane with bottlenecks highlighted" font-family="Inter,Arial"><defs><marker id="as-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5872"/></marker><marker id="as-arrow-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${OR}"/></marker></defs><text x="0" y="22" font-size="13" font-weight="600" fill="#0B1F44" font-family="Poppins,Arial">${hl?'As-Is order fulfilment: every step manual, three bottlenecks and one rework loop':'As-Is order fulfilment as documented: 7 steps across 5 teams'}</text>${lanes}${A.map(([d,i])=>`<g class="ar" style="--i:${i}"><path d="${d}" fill="none" stroke="#4A5872" stroke-width="1.4" marker-end="url(#as-arrow)"/></g>`).join('')}${loop}${S.map(box).join('')}</svg>`;
+};
+const FISH=()=>{
+ const OR='#E8590C',SY=190,TOP=50,BOT=330,XS=[260,460,660];
+ const bones=[
+  {cat:'People',x:XS[0],up:1,c:['No clear order owner','New staff not trained']},
+  {cat:'Process',x:XS[1],up:1,c:['Orders re-keyed twice','Approvals by email'],root:0},
+  {cat:'Technology',x:XS[2],up:1,c:['Web shop not linked','Spreadsheets as system']},
+  {cat:'Data',x:XS[0],up:0,c:['Duplicate product codes','Stock counts out of date'],root:0},
+  {cat:'Policies',x:XS[1],up:0,c:['Credit limits undefined','No service levels']},
+  {cat:'Partners',x:XS[2],up:0,c:['Courier booked by phone','Lead times unknown']}
+ ];
+ const g=(b,i)=>{const y0=b.up?TOP:BOT,x0=b.x-110,pt=f=>[x0+110*f,y0+(SY-y0)*f];
+  const causes=b.c.map((c,k)=>{const [px,py]=pt(k?0.72:0.38),rt=b.root===k,col=rt?OR:'#0B1F44';return `<line x1="${px-8}" y1="${py}" x2="${px}" y2="${py}" stroke="${col}" stroke-width="1.4"/><text x="${px-12}" y="${py+4}" text-anchor="end" font-size="11.5" font-weight="${rt?700:400}" fill="${col}">${esc(c)}</text>`;}).join('');
+  return `<g class="bone" style="--i:${i}"><line x1="${x0}" y1="${y0}" x2="${b.x}" y2="${SY}" stroke="#15365D" stroke-width="2"/><rect x="${x0-52}" y="${b.up?y0-30:y0+6}" width="104" height="24" rx="12" fill="#0065FF"/><text x="${x0}" y="${b.up?y0-14:y0+22}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${b.cat}</text>${causes}</g>`;};
+ return `<svg class="fb" viewBox="0 0 840 380" role="img" aria-label="Sample fishbone root-cause analysis for late and wrong deliveries" font-family="Inter,Arial"><line x1="30" y1="${SY}" x2="684" y2="${SY}" stroke="#15365D" stroke-width="3"/><polygon points="684,${SY-7} 696,${SY} 684,${SY+7}" fill="#15365D"/>${bones.map(g).join('')}<g class="bone" style="--i:7"><rect x="700" y="${SY-40}" width="134" height="80" rx="10" fill="#0B1F44"/><text x="767" y="${SY-12}" text-anchor="middle" font-size="12" font-weight="600" fill="#CFE0FF">Problem</text><text x="767" y="${SY+6}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Late and wrong</text><text x="767" y="${SY+23}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">deliveries</text></g></svg>`;
+};
+
+const NV='#0B1F44',BL='#0065FF',IC='#EEF4FF',OR='#E8590C',GR='#4A5872';
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.fs||12}" font-weight="${o.w||500}" fill="${o.c||NV}" font-family="${o.ff||'Inter,Arial'}">${esc(s)}</text>`;
+const mk=id=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${GR}"/></marker>`;
+const FIG={
+assess:()=>{const lv=['Initial','Managed','Defined','Measured','Optimized'],cur=1,tg=3;
+ return `<svg viewBox="0 0 520 200" role="img" aria-label="Sample data maturity assessment from current level to target level">${tx(0,18,'Sample: data maturity, today versus target',{a:'start',w:600,ff:'Poppins,Arial',fs:13})}${lv.map((l,i)=>`<g class="f" style="--i:${i}"><rect x="${10+i*102}" y="${150-(i+1)*22}" width="88" height="${(i+1)*22}" rx="6" fill="${i===cur?OR:i===tg?BL:IC}"/>${tx(54+i*102,170,l,{fs:11.5})}${tx(54+i*102,188,'Level '+(i+1),{fs:10.5,c:GR})}</g>`).join('')}<g class="f" style="--i:6">${tx(54+cur*102,150-(cur+1)*22-8,'Today',{w:700,c:OR})}${tx(54+tg*102,150-(tg+1)*22-8,'Target',{w:700,c:BL})}</g></svg>`;},
+std:()=>{const raw=['Blue Hoodie - M','hoodie blue medium','BLUE HOODIE (M)'];
+ return `<svg viewBox="0 0 520 190" role="img" aria-label="Sample: three inconsistent product names standardized into one coded record"><defs>${mk('stA')}</defs>${tx(0,18,'Sample: one naming and coding convention',{a:'start',w:600,ff:'Poppins,Arial',fs:13})}${raw.map((r,i)=>`<g class="f" style="--i:${i}"><rect x="0" y="${36+i*48}" width="190" height="38" rx="8" fill="#fff" stroke="${OR}" stroke-dasharray="4 3"/>${tx(95,60+i*48,r,{fs:12})}</g>`).join('')}<g class="f" style="--i:3"><path d="M198 103H262" stroke="${GR}" stroke-width="1.5" marker-end="url(#stA)"/></g><g class="f" style="--i:4"><rect x="272" y="44" width="248" height="118" rx="10" fill="${NV}"/>${tx(290,70,'Code: APP-HOD-BLU-M',{a:'start',c:'#fff',w:700,fs:13})}${tx(290,94,'Name: Hoodie, Blue, Medium',{a:'start',c:'#DCE8FF'})}${tx(290,116,'Category: Apparel › Hoodies',{a:'start',c:'#DCE8FF'})}${tx(290,138,'Unit: Piece',{a:'start',c:'#DCE8FF'})}</g></svg>`;},
+clean:()=>{const recs=[['Ahmed Hassan Co.','Phone missing'],['Ahmed Hasan Company','Duplicate'],['AHMED HASSAN CO','Duplicate']];
+ return `<svg viewBox="0 0 520 200" role="img" aria-label="Sample: duplicate and incomplete customer records cleansed into one validated record"><defs>${mk('clA')}</defs>${tx(0,18,'Sample: duplicates merged, gaps filled, rules applied',{a:'start',w:600,ff:'Poppins,Arial',fs:13})}${recs.map((r,i)=>`<g class="f" style="--i:${i}"><rect x="0" y="${34+i*54}" width="200" height="44" rx="8" fill="#fff" stroke="${OR}" stroke-dasharray="4 3"/>${tx(12,53+i*54,r[0],{a:'start',fs:12,w:600})}${tx(12,70+i*54,r[1],{a:'start',fs:11,c:OR})}</g>`).join('')}<g class="f" style="--i:3"><path d="M208 115H266" stroke="${GR}" stroke-width="1.5" marker-end="url(#clA)"/></g><g class="f" style="--i:4"><rect x="276" y="56" width="244" height="118" rx="10" fill="${NV}"/>${tx(294,82,'Ahmed Hassan Co.',{a:'start',c:'#fff',w:700,fs:13})}${tx(294,106,'Tax ID verified',{a:'start',c:'#DCE8FF'})}${tx(294,128,'Phone and address complete',{a:'start',c:'#DCE8FF'})}${tx(294,150,'One record, quality rules on',{a:'start',c:'#9EC2FF',w:600})}</g></svg>`;},
+gov:()=>{const st=[['Request','Any user'],['Review','Data steward'],['Approve','Data owner'],['Publish','All systems']];
+ return `<svg viewBox="0 0 520 170" role="img" aria-label="Sample data approval workflow from request to steward review, owner approval and publishing"><defs>${mk('gvA')}</defs>${tx(0,18,'Sample: who creates, checks and approves master data',{a:'start',w:600,ff:'Poppins,Arial',fs:13})}${st.map((s,i)=>`<g class="f" style="--i:${i}"><rect x="${i*134}" y="50" width="114" height="64" rx="10" fill="${i===2?NV:i===3?BL:IC}"/>${tx(57+i*134,78,s[0],{w:700,c:i>1?'#fff':NV,fs:13})}${tx(57+i*134,98,s[1],{fs:11.5,c:i>1?'#DCE8FF':GR})}</g>${i<3?`<g class="f" style="--i:${i}"><path d="M${116+i*134} 82H${132+i*134}" stroke="${GR}" stroke-width="1.5" marker-end="url(#gvA)"/></g>`:''}`).join('')}<g class="f" style="--i:5">${tx(0,148,'Every change has an owner, an approver and an audit trail.',{a:'start',fs:12,c:GR})}</g></svg>`;},
+sync:()=>{const sp=[['ERP',260,46],['CRM',440,110],['E-commerce',260,178],['Analytics',80,110]];
+ return `<svg viewBox="0 0 520 220" role="img" aria-label="Sample hub and spoke architecture: a central master data hub synchronizing ERP, CRM, e-commerce and analytics">${tx(0,18,'Sample: one master data hub, every system in sync',{a:'start',w:600,ff:'Poppins,Arial',fs:13})}${sp.map((s,i)=>`<g class="f" style="--i:${i+1}"><line x1="260" y1="112" x2="${s[1]}" y2="${s[2]}" stroke="${BL}" stroke-width="2" stroke-dasharray="5 4"/><rect x="${s[1]-56}" y="${s[2]-18}" width="112" height="36" rx="18" fill="#fff" stroke="${NV}" stroke-width="1.5"/>${tx(s[1],s[2]+4,s[0],{w:600})}</g>`).join('')}<g class="f" style="--i:0"><circle cx="260" cy="112" r="44" fill="${NV}"/>${tx(260,108,'Master',{c:'#fff',w:700,fs:13})}${tx(260,124,'data hub',{c:'#fff',w:700,fs:13})}</g></svg>`;}
+};
+const BI={gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',pulse:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',flow:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v4.5a3 3 0 0 0 3 3H14"/>',chart:'<path d="M4 20v-5M9 20v-8M14 20v-6M19 20V9M3 11l5-4 5 3 7-6"/>',ai:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 14l1.2-4h1.6l1.2 4M10.4 12.6h3.2"/>',trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'};
+
+const VAL=()=>{const st=[['Descriptive','What happened?','Dashboards and reports','Business Intelligence'],['Diagnostic','Why did it happen?','Drill-down and root cause','Advanced analytics'],['Predictive','What will happen?','Forecasts, early warnings','Predictive analytics'],['Prescriptive','What should we do?','AI-recommended actions','AI and intelligent automation']];
+ const X0=70,W=150,G=8,B=300;
+ return `<svg viewBox="0 0 720 360" role="img" aria-label="Key business value grows from descriptive to diagnostic, predictive and prescriptive analytics" font-family="Inter,Arial"><defs><marker id="va" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4A5872"/></marker><linearGradient id="vg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9EC2FF"/><stop offset="1" stop-color="#0065FF"/></linearGradient></defs>
+ ${tx(0,20,'The more you anticipate, the more value you create',{a:'start',w:600,ff:'Poppins,Arial',fs:14})}
+ <path d="M50 ${B}V42" stroke="#4A5872" stroke-width="1.5" marker-end="url(#va)"/><path d="M50 ${B}H706" stroke="#4A5872" stroke-width="1.5" marker-end="url(#va)"/>
+ <text x="38" y="${B}" transform="rotate(-90 38 ${B})" font-size="12" font-weight="600" fill="#4A5872">Business value →</text>
+ ${tx(706,B+40,'Analytics maturity →',{a:'end',fs:12,w:600,c:GR})}
+ ${st.map((s,i)=>{const h=70+i*52,x=X0+i*(W+G),y=B-h,dark=i>1;return `<g class="f" style="--i:${i}"><rect x="${x}" y="${y}" width="${W}" height="${h}" rx="8" fill="${dark?(i===3?'#0B1F44':'#0052CC'):(i===0?'#CFE0FF':'#9EC2FF')}"/>${tx(x+W/2,y+24,s[0],{w:700,ff:'Poppins,Arial',fs:14,c:dark?'#fff':NV})}${tx(x+W/2,y+44,s[1],{fs:12,w:600,c:dark?'#DCE8FF':NV})}${tx(x+W/2,y+62,s[2],{fs:11,c:dark?'#B9C8E4':GR})}${tx(x+W/2,B+18,s[3],{fs:11.5,w:600,c:dark?BL:GR})}</g>`;}).join('')}
+ <g class="f" style="--i:5"><path d="M${X0+W/2} ${B-82}C ${X0+W*1.5} ${B-130}, ${X0+W*2.6} ${B-190}, ${X0+3*(W+G)+W/2} ${B-252}" fill="none" stroke="#E8590C" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#va)"/>${tx(X0+2*(W+G)-10,B-226,'From hindsight to foresight',{fs:12,w:700,c:'#E8590C'})}</g></svg>`;};
+
+const DASH={
+cognos:()=>{const C=['#0F62FE','#08BDBA','#8A3FFC','#FA4D56','#A6C8FF'],ink='#161616',sub='#525252',bg='#F4F4F4';
+ const kp=[['Revenue','EGP 248M','▲ 12% vs last year','#24A148'],['Gross margin','31.4%','▲ 1.8 pts','#24A148'],['Order fill rate','96.2%','▲ 2.1 pts','#24A148'],['Days sales outstanding','48 days','▼ 6 days','#24A148']];
+ const act=[16,17,19,18,21,22,20,23,24,22,25,27],tg=[17,17,18,19,19,20,21,21,22,23,23,24],mo='JFMAMJJASOND';
+ const lx=i=>28+i*30,ly=v=>300-(v-12)*8;
+ const line=a=>a.map((v,i)=>`${i?'L':'M'}${lx(i)} ${ly(v)}`).join('');
+ const reg=[['Cairo',92],['Alexandria',54],['Delta',41],['Upper Egypt',33],['Export',28]];
+ const dn=[['Manufacturing',42],['Retail',28],['Distribution',18],['Services',12]];
+ let a0=-Math.PI/2;const arcs=dn.map((d,i)=>{const a1=a0+d[1]/100*Math.PI*2,r=58,cx=740,cy=300,ir=36,p=(a,rr)=>`${cx+rr*Math.cos(a)} ${cy+rr*Math.sin(a)}`,lg=a1-a0>Math.PI?1:0,s=`<path class="gf" style="--i:${i}" d="M${p(a0,r)}A${r} ${r} 0 ${lg} 1 ${p(a1,r)}L${p(a1,ir)}A${ir} ${ir} 0 ${lg} 0 ${p(a0,ir)}Z" fill="${C[i]}"/>`;a0=a1;return s;}).join('');
+ return `<svg viewBox="0 0 840 470" role="img" aria-label="Sample IBM Cognos executive performance dashboard" font-family="Inter,Arial">
+ <rect width="840" height="470" fill="${bg}"/><rect width="840" height="40" fill="${ink}"/>
+ <text x="16" y="25" font-size="13.5" font-weight="600" fill="#fff">Executive Performance Dashboard · FY2026</text><text x="824" y="25" text-anchor="end" font-size="11" fill="#C6C6C6">Sample data · Updated daily</text>
+ ${kp.map((k,i)=>`<g class="f" style="--i:${i}"><rect x="${12+i*206}" y="52" width="196" height="82" fill="#fff"/><rect x="${12+i*206}" y="52" width="4" height="82" fill="${C[0]}"/><text x="${26+i*206}" y="74" font-size="11.5" fill="${sub}">${k[0]}</text><text x="${26+i*206}" y="104" font-size="24" font-weight="600" fill="${ink}">${k[1]}</text><text x="${26+i*206}" y="124" font-size="11" font-weight="600" fill="${k[3]}">${k[2]}</text></g>`).join('')}
+ <g class="f" style="--i:4"><rect x="12" y="146" width="380" height="312" fill="#fff"/><text x="26" y="170" font-size="12.5" font-weight="600" fill="${ink}">Monthly revenue vs target (EGP M)</text>
+ ${[14,18,22,26].map(v=>`<line x1="24" x2="378" y1="${ly(v)}" y2="${ly(v)}" stroke="#E0E0E0"/><text x="380" y="${ly(v)+4}" font-size="10" fill="${sub}" text-anchor="end"></text>`).join('')}
+ <path d="${line(tg)}" fill="none" stroke="#8D8D8D" stroke-width="2" stroke-dasharray="5 4"/><path class="dl" d="${line(act)}" fill="none" stroke="${C[0]}" stroke-width="3"/>
+ ${act.map((v,i)=>`<circle cx="${lx(i)}" cy="${ly(v)}" r="3.2" fill="${C[0]}"/><text x="${lx(i)}" y="330" text-anchor="middle" font-size="10.5" fill="${sub}">${mo[i]}</text>`).join('')}
+ <rect x="26" y="350" width="14" height="3" fill="${C[0]}"/><text x="46" y="355" font-size="11" fill="${sub}">Actual</text><rect x="100" y="350" width="14" height="3" fill="#8D8D8D"/><text x="120" y="355" font-size="11" fill="${sub}">Target</text>
+ <text x="26" y="390" font-size="11.5" fill="${sub}">Year to date</text><text x="26" y="418" font-size="22" font-weight="600" fill="${ink}">EGP 248M</text><text x="150" y="418" font-size="12" font-weight="600" fill="#24A148">104% of target</text><text x="26" y="440" font-size="11" fill="${sub}">Ahead of plan since July</text></g>
+ <g class="f" style="--i:5"><rect x="404" y="146" width="232" height="312" fill="#fff"/><text x="418" y="170" font-size="12.5" font-weight="600" fill="${ink}">Revenue by region (EGP M)</text>
+ ${reg.map((r,i)=>`<text x="418" y="${206+i*50}" font-size="11.5" fill="${ink}">${r[0]}</text><rect class="gb" style="--i:${i}" x="418" y="${214+i*50}" width="${r[1]*1.9}" height="14" fill="${i?C[4]:C[0]}"/><text x="${424+r[1]*1.9}" y="${226+i*50}" font-size="11" font-weight="600" fill="${ink}">${r[1]}</text>`).join('')}</g>
+ <g class="f" style="--i:6"><rect x="648" y="146" width="180" height="312" fill="#fff"/><text x="662" y="170" font-size="12.5" font-weight="600" fill="${ink}">Revenue mix</text>${arcs}<text x="740" y="297" text-anchor="middle" font-size="16" font-weight="600" fill="${ink}">248M</text><text x="740" y="313" text-anchor="middle" font-size="10" fill="${sub}">total</text>
+ ${dn.map((d,i)=>`<rect x="662" y="${378+i*19}" width="10" height="10" fill="${C[i]}"/><text x="678" y="${387+i*19}" font-size="11" fill="${ink}">${d[0]}</text><text x="816" y="${387+i*19}" text-anchor="end" font-size="11" font-weight="600" fill="${ink}">${d[1]}%</text>`).join('')}</g></svg>`;},
+powerbi:()=>{const C=['#118DFF','#12239E','#E66C37','#6B007B','#E044A7'],ink='#252423',sub='#605E5C';
+ const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ty=[38,41,45,43,49,52,50,56,58,55,61,66],ly=[34,36,40,41,42,46,45,48,51,50,53,57];
+ const bx=i=>330+i*40,by=v=>300-v*1.6;
+ const prod=[['Product line A',184],['Product line B',152],['Product line C',121],['Product line D',96],['Product line E',74]];
+ const cust=[['Nile Retail Group','EGP 21.4M','▲ 9%'],['Delta Foods','EGP 17.9M','▲ 14%'],['Red Sea Trading','EGP 15.2M','▼ 3%'],['Cairo Build Co.','EGP 12.8M','▲ 22%']];
+ return `<svg viewBox="0 0 840 470" role="img" aria-label="Sample Microsoft Power BI sales and operations dashboard" font-family="Segoe UI,Inter,Arial">
+ <rect width="840" height="470" fill="#F3F2F1"/><rect width="44" height="470" fill="#252423"/>${[0,1,2,3].map(i=>`<rect x="14" y="${60+i*40}" width="16" height="16" rx="3" fill="${i?'#605E5C':'#F2C811'}"/>`).join('')}
+ <rect x="44" width="796" height="44" fill="#fff"/><rect x="44" y="0" width="6" height="44" fill="#F2C811"/><text x="62" y="28" font-size="15" font-weight="700" fill="${ink}">Sales &amp; Operations Overview</text>
+ ${['Year: 2026','Region: All','Channel: All'].map((s,i)=>`<rect x="${560+i*92}" y="11" width="84" height="22" rx="4" fill="#fff" stroke="#C8C6C4"/><text x="${602+i*92}" y="26" text-anchor="middle" font-size="10.5" fill="${ink}">${s} ▾</text>`).join('')}
+ ${[['Total sales','EGP 614M','▲ 15.2% YoY'],['Orders','48.3K','▲ 8.7% YoY'],['Avg. order value','EGP 12.7K','▲ 5.9% YoY'],['On-time delivery','94.8%','▲ 3.1 pts']].map((k,i)=>`<g class="f" style="--i:${i}"><rect x="${56+i*194}" y="56" width="184" height="78" rx="4" fill="#fff"/><text x="${70+i*194}" y="106" font-size="24" font-weight="700" fill="${ink}">${k[1]}</text><text x="${70+i*194}" y="76" font-size="11" fill="${sub}">${k[0]}</text><text x="${70+i*194}" y="124" font-size="11" font-weight="600" fill="#107C10">${k[2]}</text></g>`).join('')}
+ <g class="f" style="--i:4"><rect x="56" y="146" width="250" height="312" rx="4" fill="#fff"/><text x="70" y="170" font-size="12.5" font-weight="700" fill="${ink}">Sales by product line (EGP M)</text>
+ ${prod.map((r,i)=>`<text x="70" y="${204+i*46}" font-size="11" fill="${ink}">${r[0]}</text><rect class="gb" style="--i:${i}" x="70" y="${210+i*46}" width="${r[1]}" height="16" fill="${C[0]}"/><text x="${76+r[1]}" y="${223+i*46}" font-size="11" font-weight="600" fill="${ink}">${r[1]}</text>`).join('')}</g>
+ <g class="f" style="--i:5"><rect x="316" y="146" width="512" height="190" rx="4" fill="#fff"/><text x="330" y="170" font-size="12.5" font-weight="700" fill="${ink}">Monthly sales: this year vs last year (EGP M)</text>
+ <rect x="640" y="160" width="10" height="10" fill="${C[0]}"/><text x="655" y="169" font-size="10.5" fill="${sub}">2026</text><rect x="694" y="160" width="10" height="10" fill="${C[1]}"/><text x="709" y="169" font-size="10.5" fill="${sub}">2025</text>
+ <line x1="326" x2="818" y1="300" y2="300" stroke="#C8C6C4"/>
+ ${ty.map((v,i)=>`<rect class="gv" style="--i:${i}" x="${bx(i)}" y="${by(ly[i])}" width="15" height="${300-by(ly[i])}" fill="${C[1]}"/><rect class="gv" style="--i:${i}" x="${bx(i)+16}" y="${by(v)}" width="15" height="${300-by(v)}" fill="${C[0]}"/><text x="${bx(i)+15}" y="316" text-anchor="middle" font-size="10" fill="${sub}">${mo[i]}</text>`).join('')}</g>
+ <g class="f" style="--i:6"><rect x="316" y="346" width="512" height="112" rx="4" fill="#fff"/><text x="330" y="368" font-size="12.5" font-weight="700" fill="${ink}">Top customers</text>
+ <line x1="330" x2="814" y1="378" y2="378" stroke="#C8C6C4"/>${cust.map((c,i)=>`<text x="330" y="${396+i*18}" font-size="11" fill="${ink}">${c[0]}</text><text x="690" y="${396+i*18}" text-anchor="end" font-size="11" font-weight="600" fill="${ink}">${c[1]}</text><text x="810" y="${396+i*18}" text-anchor="end" font-size="11" font-weight="600" fill="${c[2][0]==='▲'?'#107C10':'#A4262C'}">${c[2]}</text>`).join('')}</g></svg>`;}
+};
+
+const IND=[
+{k:'mfg',n:'Manufacturing',ic:'<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M12 17h2M17 17h2"/>',line:'From shop floor to top floor, one connected operation.',p:['Production planned on spreadsheets','True unit cost unknown','Unplanned machine downtime','Stock that never matches the system'],s:['MRP and production planning','Bills of materials and routing','Shop-floor tracking and quality control','Plant maintenance and product costing'],r:['pain','tobe','m2','sap','d365','maximo','watsonx','cognos','adoption','training']},
+{k:'fmcg',n:'FMCG',ic:'<path d="M9 3h6v3l2 3v12H7V9l2-3z"/><path d="M7 13h10"/>',line:'Move fast-moving goods with full visibility.',p:['No visibility of distributor stock','Route sales reconciled by hand','Trade promotions with no measured return','Batch and expiry risk'],s:['Distribution and van sales','Warehouse, batch and expiry management','Trade promotion tracking','Demand planning and collections'],r:['asis','m3','sap','d365','watsonx','powerbi','adoption','training']},
+{k:'retail',n:'Retail',ic:'<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9h18M9 20v-6h6v6"/>',line:'Every channel, one stock and one customer view.',p:['Online and in-store stock out of sync','Manual order fulfilment','Duplicate products and customers','Slow month-end close'],s:['Omnichannel inventory','Order-to-cash automation','POS and e-commerce integration','Store performance dashboards'],r:['tobe','m3','m5','odoo','d365','ecopro','powerbi','adoption','training']},
+{k:'cons',n:'Construction',ic:'<path d="M4 21V5h10l6 4"/><path d="M14 5v16M8 21v-4h3v4M2 21h20"/><path d="M8 9h2M8 13h2"/>',line:'Control every project, cost and contractor.',p:['Project costs known only after the project ends','Contractor progress billing on paper','Site materials lost or double-ordered','Idle equipment'],s:['Project costing against budget','Contractor and subcontractor progress billing','Site procurement and inventory','Equipment and fleet management'],r:['raci','controls','m4','sap','ecopro','maximo','cognos','adoption','training']},
+{k:'re',n:'Real Estate',ic:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5M9 11h2M13 11h2"/>',line:'From unit sale to handover and beyond.',p:['Unit availability tracked in spreadsheets','Installment collections chased by phone','Handover and maintenance requests lost between teams'],s:['Unit inventory and pricing','Sales contracts and installment schedules','Collections and receivables','Handover, facility and community management'],r:['tobe','controls','m1','sap','d365','ecopro','maximo','powerbi','adoption','training']}
+];
+
+const GP=[
+{n:'Process Governance',line:'Clear ownership. Enforced controls. Consistent execution.',g:['Every process has one accountable owner','Approvals follow defined limits, not personal judgment','Documented SOPs and audit-ready controls','Teams work to agreed service levels'],items:['raci','controls']},
+{n:'Data Governance',line:'Trusted data, owned and controlled.',g:['Every master data domain has a named owner and steward','Changes follow an approval workflow with a full audit trail','Common standards and one data dictionary','Data quality measured and monitored continuously'],items:['m4','m2','m3']},
+{n:'Performance Governance',line:'Measure what matters. Trust what AI tells you.',g:['Process KPIs with targets and named owners','Regular performance reviews based on facts','AI models that are explained, monitored and auditable','Early warning when performance drifts'],items:['auto','watsonx']}
+];
+const GOVMSG='Governance by design: technology without ownership, controls and data standards becomes another expensive system nobody trusts.';
+const SAMPLE={
+
+ sop:()=>{
+  const steps=[['Requester','Raises a purchase requisition in the ERP with item, quantity, budget code and need date.','Same day'],['Department head','Reviews business need and confirms the budget line.','1 working day'],['Procurement','Checks approved suppliers, obtains quotations and prepares the comparison.','3 working days'],['Approver (per matrix)','Approves or rejects in the ERP. Rejections need a written reason.','1 working day'],['Procurement','Issues the purchase order to the selected supplier.','Same day'],['Warehouse','Receives goods, checks quantity and quality, and posts the receipt.','On delivery'],['Finance','Matches PO, receipt and invoice (three-way match) and schedules payment.','2 working days']];
+  const mx=[['Up to EGP 50,000','Department head'],['EGP 50,001 to 250,000','Procurement manager'],['EGP 250,001 to 1,000,000','Finance director'],['Above EGP 1,000,000','CEO']];
+  const ctl=['No purchase order without an approved requisition','Approval limits enforced by the ERP, not by email','Three quotations above EGP 50,000','Segregation of duties: requester cannot approve own request','Three-way match before any supplier payment'];
+  const kpi=[['Requisition to PO cycle time','5 working days or less'],['Purchases with a PO','100%'],['Invoices matched first time','95% or more']];
+  return `<div class="sample"><h4>Sample: standard operating procedure</h4><p class="note">Illustrative example of a typical outcome of this service. Roles, limits and service levels are set with each client.</p>
+  <div class="sop">
+   <div class="sop-h"><div><span>SOP-PRC-001</span><b>Purchase Requisition and Approval</b></div><div class="sop-brand">EcoTech · Sample</div></div>
+   <table class="sop-meta"><tr><td>Process owner</td><td>Procurement manager</td><td>Version</td><td>1.0</td></tr><tr><td>Department</td><td>Procurement</td><td>Review cycle</td><td>Every 12 months</td></tr></table>
+   <div class="sop-s" style="--i:0"><h5>1. Purpose</h5><p>Ensure every purchase is needed, budgeted, approved at the right level and paid only for goods received.</p></div>
+   <div class="sop-s" style="--i:1"><h5>2. Scope</h5><p>All purchases of goods and services across departments and sites. Excludes payroll and petty cash.</p></div>
+   <div class="sop-s" style="--i:2"><h5>3. Procedure</h5><table class="sop-t"><thead><tr><th>#</th><th>Responsible</th><th>Activity</th><th>Service level</th></tr></thead><tbody>${steps.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')}</tbody></table></div>
+   <div class="sop-g">
+    <div class="sop-s" style="--i:3"><h5>4. Approval matrix</h5><table class="sop-t"><thead><tr><th>Purchase value</th><th>Approver</th></tr></thead><tbody>${mx.map(m=>`<tr><td>${esc(m[0])}</td><td><b>${esc(m[1])}</b></td></tr>`).join('')}</tbody></table></div>
+    <div class="sop-s" style="--i:4"><h5>5. Key controls</h5><ul class="sop-c">${ctl.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+   </div>
+   <div class="sop-s" style="--i:5"><h5>6. Performance measures</h5><div class="sop-k">${kpi.map(k=>`<div><span>${esc(k[0])}</span><b>${esc(k[1])}</b></div>`).join('')}</div></div>
+  </div></div>`;},
+ asis:()=>`<div class="sample"><h4>Sample: As-Is process swimlane</h4><p class="note">Illustrative example of order fulfilment, documented as it runs today. Every step, team and handoff is recorded before anything is redesigned.</p><div class="fig">${ASIS(false)}</div><div class="legend"><span><i style="background:#fff;border:1.5px solid #0B1F44"></i>Manual step</span><span><i style="background:#fff;border:1.5px dashed #4A5872"></i>Rework loop</span></div></div>`,
+ pain:()=>`<div class="sample"><h4>Sample: bottlenecks in an As-Is swimlane</h4><p class="note">Illustrative example of order fulfilment before re-engineering.</p><div class="fig">${ASIS()}</div><div class="calls"><div class="call"><b>1</b><span><strong>Stock checked by phone:</strong> sales cannot confirm the order until the warehouse calls back.</span></div><div class="call"><b>2</b><span><strong>Manual credit check by email:</strong> orders queue whenever the approver is away.</span></div><div class="call"><b>3</b><span><strong>Invoice typed at month end:</strong> collection starts weeks after delivery.</span></div><div class="call"><b class="rw">↺</b><span><strong>Rework loop:</strong> errors from re-keyed orders surface only at picking and go back to sales.</span></div></div></div><div class="sample"><h4>Sample: fishbone root-cause analysis</h4><p class="note">Causes grouped by category. Root causes confirmed in workshops are highlighted in orange.</p><div class="fig">${FISH()}</div></div>`,
+ swim:()=>`<div class="sample"><h4>Sample: To-Be order fulfilment swimlane</h4><p class="note">Illustrative example. Each client’s design is built from its own As-Is map.</p><div class="fig">${SW()}</div><div class="legend"><span><i style="background:#0065FF"></i>Automated in the ERP</span><span><i style="background:#fff;border:1.5px solid #0B1F44"></i>Manual step</span><span><i style="background:#fff;border:1.5px solid #0B1F44;transform:rotate(45deg) scale(.8)"></i>Decision</span></div></div>`,
+ raci:()=>`<div class="sample"><h4>Sample: RACI matrix for order fulfilment</h4><p class="note">Illustrative example. One accountable owner per activity.</p><div class="fig" style="padding:8px">${RACI()}</div><div class="legend"><span><i class="cR"></i>R: Responsible, does the work</span><span><i class="cA"></i>A: Accountable, owns the result</span><span><i class="cC"></i>C: Consulted</span><span><i class="cI" style="border:1px solid #D5DFEE"></i>I: Informed</span></div></div>`
+};
+
+document.getElementById('iband').innerHTML=`<div class="ilab"><b>Industry Expertise</b><span>Applied across every stage</span></div>`+IND.map((d,i)=>`<button class="ind" data-ind="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.ic}</svg><span>${esc(d.n)}</span></button>`).join('');
+
+document.getElementById('gband').innerHTML=`<div class="glab">${SH.replace('class="gsh"','class="gsh-b"')}<b>Governance by Design</b><span>Built into every engagement</span></div>`+GP.map((g,i)=>`<button class="gp" data-gp="${i}"><b>${esc(g.n)}</b><span>${esc(g.line)}</span><small>${g.items.length} services ›</small></button>`).join('');
+const dw=document.getElementById('dw'),dtag=document.getElementById('dtag'),dtitle=document.getElementById('dtitle'),dbody=document.getElementById('dbody'),back=document.getElementById('back');
+let hist=[],cur=null,last=null;
+const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function render(v){
+ if(v.type==='branch'){const b=B[v.id];dtag.textContent=b.tag;dtitle.textContent=b.name;
+  dbody.innerHTML=(b.line?`<p class="tagline">${esc(b.line)}</p>`:'')+`<p class="sum">${esc(b.sum)}</p>`+(b.sum2?`<p class="sum">${esc(b.sum2)}</p>`:'')+(b.paras?b.paras.map(x=>`<p class="sum">${esc(x)}</p>`).join(''):'')+(b.valFig?`<h4>Key business values</h4><div class="mfig">${VAL()}</div><div class="kv">${b.kv.map((k,i)=>`<div class="bc" style="--i:${i+3}"><h5>${esc(k[0])}</h5><p>${esc(k[1])}</p></div>`).join('')}</div>`:'')+(b.svc?`<h4>Our implementation services</h4><table class="svct"><thead><tr><th>Service</th><th>Scope</th></tr></thead><tbody>${b.svc.map((r,i)=>`<tr style="--i:${i}"><td><span class="sn">${i+1}</span>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`:'')+`<h4>${esc(b.actsLabel||(b.svc?'Platforms we implement':'Services and products in this stage'))}</h4>`+
+  (b.actsLabel?`<div class="acts">${b.items.map(leaf).join('')}</div>`:`<div class="chips">${b.items.map(chip).join('')}</div>`)+
+  (b.outs?`<h4>Typical outputs</h4><div class="outs">${b.outs.map(o=>`<span>${esc(o)}</span>`).join('')}</div>`:'')+(b.close?`<div class="closer">${esc(b.close)}</div>`:'');}
+ else if(v.type==='gp'){const d=GP[v.id];dtag.textContent='Governance by Design';dtitle.textContent=d.n;
+  dbody.innerHTML=`<p class="tagline">${esc(d.line)}</p><div class="govmsg">${esc(GOVMSG)}</div><h4>What it puts in place</h4><ul class="cl">${d.g.map((x,i)=>`<li style="--i:${i}">${esc(x)}</li>`).join('')}</ul><h4>EcoTech services that deliver it</h4><div class="acts">${d.items.map(leaf).join('')}</div>`;}
+ else if(v.type==='ind'){const d=IND[v.id];dtag.textContent='Industry expertise';dtitle.textContent=d.n;
+  const stages=['discovery','process','mdm','platforms','ai','change'].map(k=>[k,B[k].items.filter(x=>d.r.includes(x))]).filter(x=>x[1].length);
+  dbody.innerHTML=`<p class="tagline">${esc(d.line)}</p><h4>Challenges we solve</h4>${list(d.p)}<h4>What we put in place</h4><ul class="cl">${d.s.map((x,i)=>`<li style="--i:${i}">${esc(x)}</li>`).join('')}</ul>`;}
+ else{const d=Object.assign({id:v.id},I[v.id]);dtag.textContent=d.t;dtitle.textContent=d.n;
+  const gm=d.gov?`<div class="govflag">${SH}<span><b>Governance service.</b> ${esc(GOVMSG)}</span></div>`:'';
+  dbody.innerHTML=gm+(d.hero?`<div class="hero"><p class="hh">${d.hero.h.map(esc).join('<br>')}</p><p class="hs">${esc(d.hero.sub)}</p><p class="hb">${esc(d.hero.body)}</p></div>`:`<p class="sum">${esc(d.s)}</p>`)+(d.ben?`<h4>${esc(d.benH||'Why SAP S/4HANA Cloud')}</h4><div class="ben">${d.ben.map((x,i)=>`<div class="bc" style="--i:${i}"><svg viewBox="0 0 24 24" fill="none" stroke="#0065FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[x[0]]}</svg><h5>${esc(x[1])}</h5><p>${esc(x[2])}</p></div>`).join('')}</div>`:'')+`<h4>${esc(d.h||'What the client gets')}</h4>${d.num?`<ol class="nl">${d.g.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:d.chk?`<ul class="cl">${d.g.map((x,i)=>`<li style="--i:${i}">${esc(x)}</li>`).join('')}</ul>`:list(d.g)}`+(d.o?`<div class="outcome"><span>Outcome</span>${esc(d.o)}</div>`:'')+(d.fig?`<div class="mfig">${FIG[d.fig]()}</div>`:'')+(d.dash?`<div class="sample"><h4>${esc(d.dash)}</h4><p class="note">Illustrative dashboard with sample data. EcoTech builds each dashboard around the client’s own KPIs.</p><div class="fig dash">${DASH[d.id]()}</div></div>`:'')+(d.b?`<div class="best"><b>Best for:</b> ${esc(d.b)}</div>`:'')+(d.sample?SAMPLE[d.sample]():'')+(d.r?`<h4>Works with</h4><div class="chips">${d.r.map(chip).join('')}</div>`:'')+(d.url?`<a class="lp" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${esc(d.urlL)}</span><small>${esc(d.url.replace('https://','').replace(/\/$/,''))}</small><b>↗</b></a>`:'');}
+ document.querySelector('.drawer').classList.toggle('wide',(v.type==='item'&&!!(I[v.id].sample||I[v.id].wide))||(v.type==='branch'&&!!B[v.id].valFig));
+ back.hidden=hist.length===0;dbody.scrollTop=0;
+ dtitle.style.animation='none';void dtitle.offsetWidth;dtitle.style.animation='up .4s cubic-bezier(.2,.7,.2,1) both';
+}
+function show(v,push){if(cur&&push)hist.push(cur);cur=v;render(v);if(!dw.classList.contains('open')){last=document.activeElement;dw.classList.add('open');document.getElementById('close').focus();}}
+function closeD(){dw.classList.remove('open');hist=[];cur=null;if(last)last.focus();}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-branch],[data-item],[data-ind],[data-gp]');if(!t)return;
+ const inD=!!t.closest('.drawer');
+ if(t.dataset.branch)show({type:'branch',id:t.dataset.branch},inD);
+ else if(t.dataset.ind)show({type:'ind',id:+t.dataset.ind},inD);
+ else if(t.dataset.gp)show({type:'gp',id:+t.dataset.gp},inD);
+ else show({type:'item',id:t.dataset.item},inD);
+});
+back.addEventListener('click',()=>{cur=hist.pop();render(cur);});
+document.getElementById('close').addEventListener('click',closeD);
+document.getElementById('scrim').addEventListener('click',closeD);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dw.classList.contains('open'))closeD();});
+const fromHash=()=>{const h=location.hash.slice(1);if(B[h])show({type:'branch',id:h},false);};
+fromHash();addEventListener('hashchange',fromHash);
+}
+</script>
+</body>
+</html>

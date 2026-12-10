@@ -209,6 +209,40 @@ html[lang="ar"] .facts small { text-transform: none; letter-spacing: 0; font-siz
 .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
 .card p { font-size: 0.94rem; line-height: 1.6; color: rgba(255, 255, 255, 0.66); }
 
+/* Service catalogue: one feature block linking to catalogue.html */
+.catalogue {
+  margin-top: 16px; display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 4vw, 48px); align-items: center;
+  padding: clamp(24px, 3.4vw, 40px); border-radius: 24px;
+  background: linear-gradient(135deg, rgba(0, 101, 255, 0.2), rgba(59, 173, 255, 0.06) 60%, rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(59, 173, 255, 0.35);
+}
+.cat-tag { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: var(--blue); }
+.cat-copy h3 { margin: 14px 0 10px; font-size: clamp(1.4rem, 2.3vw, 1.9rem); line-height: 1.15; letter-spacing: -0.02em; }
+.cat-copy p { color: rgba(255, 255, 255, 0.72); max-width: 48ch; margin-bottom: 24px; }
+html[lang="ar"] .cat-copy h3 { letter-spacing: 0; line-height: 1.4; }
+.cat-note { display: block; margin-top: 12px; font-size: 13.5px; color: rgba(255, 255, 255, 0.6); }
+.cat-note:empty { display: none; }
+
+.cat-map { display: grid; justify-items: center; gap: 0; }
+.cat-root { position: relative; padding: 9px 22px; border-radius: 12px; font-weight: 800; background: #fff; color: var(--navy); }
+.cat-root::after { content: ""; position: absolute; top: 100%; left: calc(50% - 1px); height: 18px; border-inline-start: 2px dashed rgba(59, 173, 255, 0.7); }
+.cat-stages { width: 100%; margin-top: 18px; padding-top: 16px; border-top: 2px dashed rgba(59, 173, 255, 0.45); display: flex; flex-wrap: wrap; gap: 10px; }
+.cat-stages li { flex: 1 1 150px; }
+.cat-stages a, .cat-across {
+  display: flex; align-items: center; gap: 10px; height: 100%; padding: 11px 14px; border-radius: 12px;
+  font-size: 14.5px; font-weight: 600; line-height: 1.3; color: #fff;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.cat-stages b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--blue); font-family: var(--font); }
+.cat-across { width: 100%; margin-top: 10px; justify-content: space-between; flex-wrap: wrap; border-style: dashed; border-color: rgba(59, 173, 255, 0.45); }
+.cat-across small { font-size: 12.5px; font-weight: 600; color: var(--cyan); }
+.cat-stages a:hover, .cat-across:hover { background: rgba(59, 173, 255, 0.16); border-color: rgba(59, 173, 255, 0.7); transform: translateY(-2px); }
+/* subtle motion: the stages settle in one after another when the block scrolls into view */
+html.js .catalogue .cat-stages li, html.js .catalogue .cat-across { opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(0.25s + var(--k) * 0.07s); }
+html.js .catalogue.is-in .cat-stages li, html.js .catalogue.is-in .cat-across { opacity: 1; transform: none; }
+html.js .catalogue.is-in .cat-across:hover { transform: translateY(-2px); transition-delay: 0s; }
+
 .platforms { margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .platforms h3 { font-size: 1rem; color: rgba(255, 255, 255, 0.7); font-weight: 600; margin-bottom: 16px; }
 .platforms ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -279,6 +313,7 @@ html[lang="ar"] .facts small { text-transform: none; letter-spacing: 0; font-siz
   .hero-photo { width: min(300px, 72%); margin-top: 8px; order: -1; }
   .about-grid .facts { margin-top: 0; }
   .creds { position: static; }
+  .catalogue { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   :root { --header-h: 64px; }
