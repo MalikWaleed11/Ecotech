@@ -351,17 +351,16 @@ html[lang="ar"] .vc-step h3 { letter-spacing: 0; line-height: 1.4; }
 
 /* the platform pyramid */
 .vc-step--tiers { justify-content: center; padding-inline: clamp(10px, 1.2vw, 18px); }
-.vc-tiers { display: grid; gap: 6px; }
-.vc-tier { --bw: 72px; --gap: 18px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--bw); align-items: center; column-gap: var(--gap); }
-.vc-tier::before { content: ""; position: absolute; top: 50%; inset-inline-start: calc((100% - var(--bw) - var(--gap)) / 2); inset-inline-end: calc(var(--bw) + 6px); height: 2px; margin-top: -1px; background: rgba(4, 11, 30, 0.55); transform: scaleX(var(--ta)); transform-origin: left; }
+.vc-tiers { display: grid; gap: 12px; }
+/* each row: his words, a line out to the logos, the logos */
+.vc-tier { --bw: 72px; position: relative; display: grid; grid-template-columns: minmax(0, auto) minmax(28px, 1fr) var(--bw); align-items: center; column-gap: 12px; }
+.vc-tier::before { content: ""; grid-column: 2; grid-row: 1; height: 2px; margin-inline-end: -6px; background: rgba(4, 11, 30, 0.55); transform: scaleX(var(--ta)); transform-origin: left; }
 [dir="rtl"] .vc-tier::before { transform-origin: right; }
-.vc-tier::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(var(--bw) + 2px); margin-top: -5px; border-block: 5px solid transparent; border-inline-start: 7px solid rgba(4, 11, 30, 0.7); opacity: clamp(0, calc((var(--ta) - 0.9) * 10), 1); }
-.vc-shape { position: relative; z-index: 1; height: 64px; display: grid; place-items: center; padding: 0 8%; text-align: center; font-family: var(--font); font-size: 12.5px; font-weight: 700; line-height: 1.2; }
-html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
-.vc-tier--1 .vc-shape { background: #000; color: #fff; align-items: end; padding-bottom: 11px; clip-path: polygon(50% 0, 78% 100%, 22% 100%); }
-.vc-tier--2 .vc-shape { background: #fff; color: var(--ink); clip-path: polygon(24% 0, 76% 0, 88% 100%, 12% 100%); }
-.vc-tier--3 .vc-shape { background: #17375e; color: #fff; clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%); }
-.vc-box { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 64px; padding: 7px 6px; border-radius: 8px; background: #fff; }
+.vc-tier::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(var(--bw) + 3px); margin-top: -5px; border-block: 5px solid transparent; border-inline-start: 7px solid rgba(4, 11, 30, 0.7); opacity: clamp(0, calc((var(--ta) - 0.9) * 10), 1); }
+.vc-seg { grid-column: 1; grid-row: 1; max-width: 9.5em; font-family: var(--font); font-size: 15px; font-weight: 700; line-height: 1.25; }
+html[lang="ar"] .vc-seg { font-family: var(--font-ar); }
+.vc-box { grid-column: 3; grid-row: 1; }
+.vc-box { position: relative; display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 64px; padding: 7px 6px; border-radius: 8px; background: #fff; }
 .vc-box img { height: 14px; width: auto; max-width: 100%; }
 .vc-box img[alt="IBM"], .vc-box img[alt="Odoo"] { height: 16px; }
 .vc-box img[alt="Microsoft Dynamics 365"] { height: 22px; }
@@ -381,7 +380,11 @@ html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
 
 @media (max-width: 980px) {
   .vc-steps { grid-template-columns: 1fr; padding-bottom: 0; }
-  .vc { --tl: var(--p); --ta: clamp(0, calc((var(--p) - 0.5) / 0.2), 1); }
+  .vc { --tl: var(--p); }
+  /* each row's line draws as the main line passes it */
+  .vc-tier { --i: 0; --ta: clamp(0, calc((var(--p) - 0.52 - var(--i) * 0.08) / 0.06), 1); }
+  .vc-tier:nth-child(2) { --i: 1; }
+  .vc-tier:nth-child(3) { --i: 2; }
   .vc-steps::after { inset-inline: 8px auto; top: 10px; bottom: 30px; width: 3px; height: auto; transform: scaleY(var(--tl)); transform-origin: top; }
   [dir="rtl"] .vc-steps::after { transform-origin: top; }
   .vc-step, .vc-step:first-child { background: none; padding: 0 0 34px; padding-inline-start: 46px; }
@@ -399,8 +402,8 @@ html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
   .vc-across, [dir="rtl"] .vc-across { padding-inline-start: 0; }
 }
 @media (max-width: 360px) {
-  .vc-tier { --bw: 66px; --gap: 14px; }
-  .vc-shape { font-size: 11.5px; }
+  .vc-tier { --bw: 66px; column-gap: 10px; }
+  .vc-seg { font-size: 14px; }
 }
 
 @media (max-width: 1080px) {
