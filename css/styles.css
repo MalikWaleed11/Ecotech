@@ -324,11 +324,22 @@ html.js .catalogue.is-in .cat-across:hover { transform: translateY(-2px); transi
 
 /* five columns on one line; no column gap so the centres are exact */
 .vc { --cols: 6.1; --c2: calc(1.5 / var(--cols) * 100%); --c5: calc(0.55 / var(--cols) * 100%); --rail: rgba(4, 11, 30, 0.32); }
+/* the lines draw as you scroll: main.js sets --p from 0 to 1 (without it, they are simply drawn); the words never move */
+.vc {
+  --p: 1;
+  --dv: clamp(0, calc(var(--p) / 0.3), 1);
+  --ta: clamp(0, calc((var(--p) - 0.15) / 0.3), 1);
+  --dc: clamp(0, calc((var(--p) - 0.25) / 0.2), 1);
+  --tl: clamp(0, calc((var(--p) - 0.35) / 0.35), 1);
+  --u: clamp(0, calc((var(--p) - 0.7) / 0.3), 1);
+}
 .vc-steps { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr 2fr 1.1fr; padding-bottom: 58px; }
-.vc-steps::after { content: ""; position: absolute; inset-inline: 0; bottom: 12px; height: 3px; border-radius: 3px; background: var(--rail); }
-.vc-step { position: relative; display: flex; flex-direction: column; padding: 4px clamp(14px, 1.6vw, 24px) 30px; border-inline-start: 1px solid rgba(255, 255, 255, 0.3); }
-.vc-step:first-child { border-inline-start: 0; padding-inline-start: 0; }
-.vc-step::before { content: ""; position: absolute; left: 50%; bottom: -36px; height: 48px; border-left: 2px dashed rgba(255, 255, 255, 0.5); margin-left: -1px; }
+.vc-steps::after { content: ""; position: absolute; inset-inline: 0; bottom: 12px; height: 3px; border-radius: 3px; background: var(--rail); transform: scaleX(var(--tl)); transform-origin: left; }
+[dir="rtl"] .vc-steps::after { transform-origin: right; }
+.vc-step { position: relative; display: flex; flex-direction: column; padding: 4px clamp(14px, 1.6vw, 24px) 30px; background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)) 0 0 / 1px calc(var(--dv) * 100%) no-repeat; }
+[dir="rtl"] .vc-step { background-position: 100% 0; }
+.vc-step:first-child { background: none; padding-inline-start: 0; }
+.vc-step::before { content: ""; position: absolute; left: 50%; bottom: -36px; height: 48px; border-left: 2px dashed rgba(255, 255, 255, 0.5); margin-left: -1px; clip-path: inset(0 -2px calc((1 - var(--dc)) * 100%) -2px); }
 .vc-step::after { content: ""; position: absolute; left: 50%; bottom: -52px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; }
 .vc-ico { width: 36px; height: 36px; stroke-width: 1.6; }
 .vc-step h3 { margin: 16px 0 10px; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.18; font-weight: 800; letter-spacing: -0.01em; }
@@ -342,8 +353,9 @@ html[lang="ar"] .vc-step h3 { letter-spacing: 0; line-height: 1.4; }
 .vc-step--tiers { justify-content: center; padding-inline: clamp(10px, 1.2vw, 18px); }
 .vc-tiers { display: grid; gap: 6px; }
 .vc-tier { --bw: 72px; --gap: 18px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--bw); align-items: center; column-gap: var(--gap); }
-.vc-tier::before { content: ""; position: absolute; top: 50%; inset-inline-start: calc((100% - var(--bw) - var(--gap)) / 2); inset-inline-end: calc(var(--bw) + 6px); height: 2px; margin-top: -1px; background: rgba(4, 11, 30, 0.55); }
-.vc-tier::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(var(--bw) + 2px); margin-top: -5px; border-block: 5px solid transparent; border-inline-start: 7px solid rgba(4, 11, 30, 0.7); }
+.vc-tier::before { content: ""; position: absolute; top: 50%; inset-inline-start: calc((100% - var(--bw) - var(--gap)) / 2); inset-inline-end: calc(var(--bw) + 6px); height: 2px; margin-top: -1px; background: rgba(4, 11, 30, 0.55); transform: scaleX(var(--ta)); transform-origin: left; }
+[dir="rtl"] .vc-tier::before { transform-origin: right; }
+.vc-tier::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(var(--bw) + 2px); margin-top: -5px; border-block: 5px solid transparent; border-inline-start: 7px solid rgba(4, 11, 30, 0.7); opacity: clamp(0, calc((var(--ta) - 0.9) * 10), 1); }
 .vc-shape { position: relative; z-index: 1; height: 64px; display: grid; place-items: center; padding: 0 8%; text-align: center; font-family: var(--font); font-size: 12.5px; font-weight: 700; line-height: 1.2; }
 html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
 .vc-tier--1 .vc-shape { background: #000; color: #fff; align-items: end; padding-bottom: 11px; clip-path: polygon(50% 0, 78% 100%, 22% 100%); }
@@ -357,8 +369,8 @@ html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
 /* change management runs underneath, looping up into the chain */
 .vc-across { position: relative; padding: 34px var(--c5) 0 var(--c2); }
 [dir="rtl"] .vc-across { padding: 34px var(--c2) 0 var(--c5); }
-.vc-across::before { content: ""; position: absolute; top: 4px; inset-inline-start: var(--c2); inset-inline-end: var(--c5); bottom: calc((100% - 34px) / 2); border: 2px solid var(--rail); border-top: 0; border-radius: 0 0 16px 16px; }
-.vc-arrow { position: absolute; top: 0; inset-inline-start: var(--c2); margin-inline-start: -6px; border-inline: 7px solid transparent; border-bottom: 10px solid var(--rail); }
+.vc-across::before { content: ""; position: absolute; top: 4px; inset-inline-start: var(--c2); inset-inline-end: var(--c5); bottom: calc((100% - 34px) / 2); border: 2px solid var(--rail); border-top: 0; border-radius: 0 0 16px 16px; clip-path: inset(calc((1 - var(--u)) * 100%) -3px -3px -3px); }
+.vc-arrow { position: absolute; top: 0; inset-inline-start: var(--c2); margin-inline-start: -6px; border-inline: 7px solid transparent; border-bottom: 10px solid var(--rail); opacity: clamp(0, calc((var(--u) - 0.9) * 10), 1); }
 .vc-arrow--end { inset-inline-start: auto; inset-inline-end: var(--c5); margin-inline: 0 -6px; }
 .vc-change { position: relative; width: min(620px, 80%); margin-inline: auto; padding: 22px 28px 24px 52px; border-radius: 16px; text-align: center; background: #0a57e0; border: 1.5px solid rgba(255, 255, 255, 0.35); }
 [dir="rtl"] .vc-change { padding: 22px 52px 24px 28px; }
@@ -369,8 +381,10 @@ html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
 
 @media (max-width: 980px) {
   .vc-steps { grid-template-columns: 1fr; padding-bottom: 0; }
-  .vc-steps::after { inset-inline: 8px auto; top: 10px; bottom: 30px; width: 3px; height: auto; }
-  .vc-step, .vc-step:first-child { border: 0; padding: 0 0 34px; padding-inline-start: 46px; }
+  .vc { --tl: var(--p); --ta: clamp(0, calc((var(--p) - 0.5) / 0.2), 1); }
+  .vc-steps::after { inset-inline: 8px auto; top: 10px; bottom: 30px; width: 3px; height: auto; transform: scaleY(var(--tl)); transform-origin: top; }
+  [dir="rtl"] .vc-steps::after { transform-origin: top; }
+  .vc-step, .vc-step:first-child { background: none; padding: 0 0 34px; padding-inline-start: 46px; }
   .vc-step::before { display: none; }
   .vc-step::after { left: auto; inset-inline-start: 0; top: 2px; bottom: auto; margin-left: 0; }
   .vc-step h3 { margin-top: 12px; font-size: 1.25rem; }

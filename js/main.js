@@ -96,6 +96,23 @@
     if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);
   }
 
+  /* ---------- Value chain: the lines draw as you scroll (the words stay still) ---------- */
+  const chain = $(".vc");
+  if (chain && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const r = chain.getBoundingClientRect(), vh = innerHeight;
+      // 0 when the chain's top reaches 90% down the screen, 1 when its bottom reaches 75%
+      const p = (vh * 0.9 - r.top) / (r.height + vh * 0.15);
+      chain.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(3));
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    draw();
+  }
+
   /* ---------- Footer year ---------- */
   const year = $("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
