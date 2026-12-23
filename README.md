@@ -6,7 +6,7 @@ All content comes from his LinkedIn profile: headline, About summary, experience
 
 ## Sections
 
-Hero (with key numbers) · About · Services (with a link to the service catalogue, plus SAP, Microsoft Dynamics, Odoo and EcoPro) · Experience (with education, certifications and skills) · Contact
+Hero (with key numbers) · About · Services (with a link to the service catalogue, plus SAP, Microsoft Dynamics, Odoo and EcoPro) · Value chain (the slide from his company profile: five stages, the platforms by company size, and change management underneath) · Experience (with education, certifications and skills) · Contact
 
 `catalogue.html` is his interactive EcoTech service catalogue: six stages, every service and product, governance and industries, with a detail panel for each item. `catalogue.html#process` opens a stage directly (also `#discovery`, `#mdm`, `#platforms`, `#ai`, `#change`). It is in English only.
 
@@ -21,7 +21,7 @@ Hero (with key numbers) · About · Services (with a link to the service catalog
 | `js/i18n.js` | Arabic translations (one key per `data-i18n*` attribute in the page) |
 | `assets/photo.webp` | His profile photo, cropped round |
 | `assets/favicon.svg` | Site icon |
-| `assets/logos/` | EcoTech and partner logos used in the catalogue |
+| `assets/logos/` | EcoTech and partner logos used in the catalogue and the value chain |
 
 ## Before launch
 

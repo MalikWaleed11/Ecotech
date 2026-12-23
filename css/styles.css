@@ -319,6 +319,89 @@ html.js .catalogue.is-in .cat-across:hover { transform: translateY(-2px); transi
 /* =========================================================
    Responsive
    ========================================================= */
+/* ---------- Value chain (from his company profile) ---------- */
+.value { background: var(--blue); color: #fff; overflow: hidden; }
+.value::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 55% 60% at 8% 0%, rgba(255, 255, 255, 0.14), transparent 70%), radial-gradient(ellipse 50% 60% at 100% 100%, rgba(4, 11, 30, 0.3), transparent 70%); }
+.value .container { position: relative; }
+.value .eyebrow { color: rgba(255, 255, 255, 0.9); }
+.value .h2 em { background: linear-gradient(92deg, #fff 0%, #bfe3ff 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* five columns on one line; no column gap so the centres are exact */
+.vc { --cols: 6.1; --c2: calc(1.5 / var(--cols) * 100%); --c5: calc(0.55 / var(--cols) * 100%); --rail: rgba(4, 11, 30, 0.32); }
+.vc-steps { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr 2fr 1.1fr; padding-bottom: 58px; }
+.vc-steps::after { content: ""; position: absolute; inset-inline: 0; bottom: 12px; height: 3px; border-radius: 3px; background: var(--rail); }
+.vc-step { position: relative; display: flex; flex-direction: column; padding: 4px clamp(14px, 1.6vw, 24px) 30px; border-inline-start: 1px solid rgba(255, 255, 255, 0.3); }
+.vc-step:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.vc-step::before { content: ""; position: absolute; left: 50%; bottom: -36px; height: 48px; border-left: 2px dashed rgba(255, 255, 255, 0.5); margin-left: -1px; }
+.vc-step::after { content: ""; position: absolute; left: 50%; bottom: -52px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.18); }
+.vc-ico { width: 36px; height: 36px; stroke-width: 1.6; }
+.vc-step h3 { margin: 16px 0 10px; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.18; font-weight: 800; letter-spacing: -0.01em; }
+.vc-step p { font-size: 15px; line-height: 1.5; color: rgba(255, 255, 255, 0.92); }
+html[lang="ar"] .vc-step h3 { letter-spacing: 0; line-height: 1.4; }
+.vc-logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.vc-logos span { display: inline-flex; align-items: center; padding: 7px 11px; border-radius: 10px; background: #fff; box-shadow: 0 6px 16px -8px rgba(4, 11, 30, 0.45); }
+.vc-logos img { height: 18px; width: auto; }
+
+/* the platform pyramid */
+.vc-step--tiers { justify-content: center; padding-inline: clamp(10px, 1.2vw, 18px); }
+.vc-tiers { display: grid; gap: 6px; filter: drop-shadow(0 10px 14px rgba(4, 11, 30, 0.28)); }
+.vc-tier { --bw: 72px; --gap: 18px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--bw); align-items: center; column-gap: var(--gap); }
+.vc-tier::before { content: ""; position: absolute; top: 50%; inset-inline-start: calc((100% - var(--bw) - var(--gap)) / 2); inset-inline-end: calc(var(--bw) + 6px); height: 2px; margin-top: -1px; background: rgba(4, 11, 30, 0.55); }
+.vc-tier::after { content: ""; position: absolute; top: 50%; inset-inline-end: calc(var(--bw) + 2px); margin-top: -5px; border-block: 5px solid transparent; border-inline-start: 7px solid rgba(4, 11, 30, 0.7); }
+.vc-shape { position: relative; z-index: 1; height: 64px; display: grid; place-items: center; padding: 0 8%; text-align: center; font-family: var(--font); font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+html[lang="ar"] .vc-shape { font-family: var(--font-ar); }
+.vc-tier--1 .vc-shape { background: #000; color: #fff; align-items: end; padding-bottom: 11px; clip-path: polygon(50% 0, 78% 100%, 22% 100%); }
+.vc-tier--2 .vc-shape { background: #fff; color: var(--ink); clip-path: polygon(24% 0, 76% 0, 88% 100%, 12% 100%); }
+.vc-tier--3 .vc-shape { background: #17375e; color: #fff; clip-path: polygon(11% 0, 89% 0, 100% 100%, 0 100%); }
+.vc-box { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 64px; padding: 7px 6px; border-radius: 8px; background: #fff; }
+.vc-box img { height: 14px; width: auto; max-width: 100%; }
+.vc-box img[alt="IBM"], .vc-box img[alt="Odoo"] { height: 16px; }
+.vc-box img[alt="Microsoft Dynamics 365"] { height: 22px; }
+
+/* change management runs underneath, looping up into the chain */
+.vc-across { position: relative; padding: 34px var(--c5) 0 var(--c2); }
+[dir="rtl"] .vc-across { padding: 34px var(--c2) 0 var(--c5); }
+.vc-across::before { content: ""; position: absolute; top: 4px; inset-inline-start: var(--c2); inset-inline-end: var(--c5); bottom: calc((100% - 34px) / 2); border: 2px solid var(--rail); border-top: 0; border-radius: 0 0 16px 16px; }
+.vc-arrow { position: absolute; top: 0; inset-inline-start: var(--c2); margin-inline-start: -6px; border-inline: 7px solid transparent; border-bottom: 10px solid var(--rail); }
+.vc-arrow--end { inset-inline-start: auto; inset-inline-end: var(--c5); margin-inline: 0 -6px; }
+.vc-change { position: relative; width: min(620px, 80%); margin-inline: auto; padding: 22px 28px 24px 52px; border-radius: 16px; text-align: center; background: #0a57e0; border: 1.5px solid rgba(255, 255, 255, 0.35); box-shadow: 0 18px 40px -24px rgba(4, 11, 30, 0.6); }
+[dir="rtl"] .vc-change { padding: 22px 52px 24px 28px; }
+.vc-change-ico { position: absolute; top: 50%; inset-inline-start: -30px; width: 60px; height: 60px; margin-top: -30px; display: grid; place-items: center; border-radius: 50%; background: #0047c2; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+.vc-change-ico .ico { width: 30px; height: 30px; }
+.vc-change h3 { font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+.vc-change p { font-size: 15.5px; color: rgba(255, 255, 255, 0.92); }
+
+/* subtle motion: the line draws, then each stage settles in turn */
+html.js .vc .vc-steps::after { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) 0.15s; }
+[dir="rtl"] .vc .vc-steps::after { transform-origin: right; }
+html.js .vc.is-in .vc-steps::after { transform: none; }
+html.js .vc .vc-step, html.js .vc .vc-change { opacity: 0; transform: translateY(10px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(0.25s + var(--k) * 0.1s); }
+html.js .vc.is-in .vc-step, html.js .vc.is-in .vc-change { opacity: 1; transform: none; }
+
+@media (max-width: 980px) {
+  .vc-steps { grid-template-columns: 1fr; padding-bottom: 0; }
+  .vc-steps::after { inset-inline: 8px auto; top: 10px; bottom: 30px; width: 3px; height: auto; }
+  html.js .vc .vc-steps::after { transform: scaleY(0); transform-origin: top; }
+  html.js .vc.is-in .vc-steps::after { transform: none; }
+  .vc-step, .vc-step:first-child { border: 0; padding: 0 0 34px; padding-inline-start: 46px; }
+  .vc-step::before { display: none; }
+  .vc-step::after { left: auto; inset-inline-start: 0; top: 2px; bottom: auto; margin-left: 0; }
+  .vc-step h3 { margin-top: 12px; font-size: 1.25rem; }
+  .vc-step--tiers .vc-tiers { max-width: 440px; }
+  .vc-across, [dir="rtl"] .vc-across { padding: 6px 0 0; padding-inline-start: 46px; }
+  .vc-across::before, .vc-arrow { display: none; }
+  .vc-change, [dir="rtl"] .vc-change { width: auto; margin: 0; padding: 22px 22px 24px; text-align: start; }
+  .vc-change-ico { position: static; width: 52px; height: 52px; margin: 0 0 14px; }
+}
+@media (max-width: 640px) {
+  .vc-step, .vc-step:first-child { padding-inline-start: 40px; }
+  .vc-across, [dir="rtl"] .vc-across { padding-inline-start: 0; }
+}
+@media (max-width: 360px) {
+  .vc-tier { --bw: 66px; --gap: 14px; }
+  .vc-shape { font-size: 11.5px; }
+}
+
 @media (max-width: 1080px) {
   .cards, .platforms ul { grid-template-columns: repeat(2, 1fr); }
 }
